@@ -6,6 +6,9 @@ data/raw/
 data/interim/*.parquet
 data/interim/*.csv
 data/interim/*.xlsx
+data/interim/*.jsonl
+data/interim/neon_shards/
+data/interim/relabel_checkpoints/
 data/processed/*.parquet
 models/
 .env

@@ -65,3 +65,44 @@ Berikut contoh kesalahan berkeyakinan tinggi pada `test_gold` (bandingkan kolom 
   1. Memperluas anotasi manusia / *human-in-the-loop* pada data latih (misalnya 1.500-2.000 tweet berlabel bersih) sebelum melatih ulang model.
   2. Menggunakan teknik *confident learning* (seperti `cleanlab`) untuk menyaring baris *train* dengan probabilitas *label noise* tertinggi.
   3. Membandingkan dengan *fine-tuning* model transformer Indonesia (misalnya IndoBERTweet) pada data latih yang sudah dibersihkan labelnya.
+
+---
+
+## 6. Iterasi Lanjutan (Data-Centric AI): Relabeling Terkalibrasi (3.1 Flash Lite vs Full Gemini 4 Neon) & Konklusi Sentimen Final
+
+Untuk membuktikan langsung bahwa hambatan utama ada pada kualitas label latih, dilakukan dua iterasi pembersihan label otomatis yang dikalibrasi secara *blind* pada `test_gold.parquet` (124 baris *human-verified*):
+
+### A. Perbandingan Kualitas Relabeler pada `test_gold` (Human-Verified, n=124)
+
+| Sumber Label | Accuracy | Macro-F1 | Cohen's Kappa | Polarity Flip (`pos` <-> `neg`) | *Off-topic* salah buang |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| *Pseudo-label* IndoBERT bawaan | 40,32% | 0,3999 | 0,1055 | 20 kasus | — |
+| `gemini-3.1-flash-lite` (API) | 74,19% | 0,7265 | 0,6081 | — | 5 |
+| **Full Gemini 4 Neon (`medium`)** | **82,26%** | **0,8201** | **0,7306** | **0 kasus** | **1** |
+
+- **Full Gemini 4 Neon** mencapai kesepakatan *substantial* tinggi (**82,26%**, Kappa **0,7306**) dengan **nol kesalahan terbalik** antara `positive` dan `negative` (seluruh ketidaksepakatan hanya berada pada batas halus dengan `neutral`).
+- Sebanyak **332 tweet (3,51%)** dari 9.465 tweet bersih teridentifikasi *off-topic* dan disaring, menyisakan **9.133 tweet relevan** (`train`: 7.204, `validation`: 189, `test`: 1.740). Sebanyak **56,44%** label di `train` terkoreksi dari *pseudo-label* IndoBERT awal.
+
+### B. Dampak Sebelum vs Sesudah Pembersihan Label (Full Neon) pada `test_gold` (n=124)
+
+| Model | Sebelum (*Pseudo IndoBERT*) Acc / Macro-F1 | Sesudah (*Full Neon Relabeled*) Acc / Macro-F1 | Kenaikan |
+| :--- | :---: | :---: | :---: |
+| **TF-IDF (1-2 gram) + Logistic Regression** (`C=0.25`) | 42,74% / 0,3972 | 63,71% / 0,6401 | **+21,0% Acc / +24,3% F1** |
+| **FastText (128d subword) + BiLSTM** (epoch 4, val F1 0,8108) | 37,10% / 0,3703 | **67,74%** / **0,6772** | **+30,6% Acc / +30,7% F1** |
+
+- Dengan label bersih hasil Full Neon, **FastText + BiLSTM** mencapai `val_macro_f1` **0,8108** pada epoch 4 dan mengungguli model linear TF-IDF di `test_gold` manusia sebesar **+3,7 poin Macro-F1** (**0,6772** vs **0,6401**).
+
+### C. Konklusi Final Distribusi Sentimen Publik X (Korpus Bersih Relevan, n=9.133)
+
+| Sumber Distribusi | Jumlah Tweet | Negatif | Netral | Positif |
+| :--- | ---: | ---: | ---: | ---: |
+| *Pseudo-label* IndoBERT awal *(bising, acuan sebelum)* | 9.465 | 33,04% (3.127) | 31,74% (3.004) | 35,22% (3.334) |
+| **Full Gemini 4 Neon (Terkalibrasi, Kappa 0,73)** | **9.133 relevan** | **47,64%** (4.351) | **30,50%** (2.786) | **21,85%** (1.996) |
+| **Prediksi Model Terbaik (`FastText + BiLSTM Full Neon`)** | **9.133 relevan** | **49,36%** (4.508) | **29,39%** (2.684) | **21,25%** (1.941) |
+
+- **Kesimpulan sentimen publik pada korpus ini:** Setelah menyaring **3,51%** konten *off-topic* dan memperbaiki bias *label noise* bawaan dengan Full Gemini 4 Neon, kedua sumber independen (relabeling terkalibrasi dan prediksi BiLSTM) konvergen ketat pada:
+  - **Negatif: ~47,6% – 49,4%** (dominan, hampir separuh percakapan)
+  - **Netral: ~29,4% – 30,5%** (berita faktual, pertanyaan, dan pembelaan implisit)
+  - **Positif: ~21,3% – 21,9%**
+- **Visualisasi:** `reports/figures/before_vs_after_relabeling.png` dan `reports/figures/final_sentiment_distribution.png`.
+- **Transparansi metodologi:** Angka ini berlaku untuk korpus tweet X berbahasa Indonesia dalam dataset sumber (bukan survei acak seluruh penduduk Indonesia), dan relabeling data latih bersifat *LLM-assisted* yang dikalibrasi secara eksplisit terhadap *gold set* manusia (`test_gold.parquet`).

@@ -1,0 +1,31 @@
+{
+  "model": "gemini-4-neon (medium)",
+  "matched_gold_rows": 124,
+  "total_gold_rows": 124,
+  "accuracy": 0.8226,
+  "macro_f1": 0.8201,
+  "cohen_kappa": 0.7306,
+  "off_topic_flagged_on_relevant_gold": 1,
+  "labels_order": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "confusion_matrix_human_rows_vs_neon_cols": [
+    [
+      45,
+      11,
+      0
+    ],
+    [
+      2,
+      29,
+      3
+    ],
+    [
+      0,
+      6,
+      28
+    ]
+  ]
+}

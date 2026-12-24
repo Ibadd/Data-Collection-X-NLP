@@ -1,0 +1,35 @@
+{
+  "labels_order": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "models": {
+    "gemini-3.1-flash-lite": {
+      "rows": 124,
+      "missing_ids": 0,
+      "accuracy": 0.7419,
+      "macro_f1": 0.7265,
+      "cohen_kappa": 0.6081,
+      "off_topic_flagged_on_relevant_gold": 5,
+      "elapsed_seconds": 19.34,
+      "confusion_matrix_human_rows_vs_llm_cols": [
+        [
+          42,
+          13,
+          1
+        ],
+        [
+          4,
+          19,
+          11
+        ],
+        [
+          1,
+          2,
+          31
+        ]
+      ]
+    }
+  }
+}

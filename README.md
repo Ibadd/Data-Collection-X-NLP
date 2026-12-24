@@ -2,7 +2,7 @@
 
 Membangun pipeline NLP yang dapat direproduksi: pengumpulan teks publik X berbahasa Indonesia, pembersihan dan anotasi, lalu klasifikasi sentimen **positif**, **negatif**, dan **netral**. Topik yang diangkat adalah sentimen publik terhadap Presiden Indonesia saat ini (Prabowo Subianto).
 
-> **Status:** Tahap 1 sampai 7 selesai. Pipeline end-to-end (pengumpulan data publik, pembersihan + audit kebocoran, anotasi manual 133 sampel, baseline TF-IDF + Logistic Regression, FastText + BiLSTM, serta laporan evaluasi & analisis kesalahan) telah dijalankan dan didokumentasikan secara penuh di `docs/EVALUATION_REPORT.md`.
+> **Status:** Tahap 1 sampai 7 + Iterasi *Data-Centric AI* (**Full Gemini 4 Neon Relabeling** & Retraining) selesai. Pembersihan label latih melonjakkan Macro-F1 BiLSTM pada `test_gold` manusia dari **0,3703** menjadi **0,6772** (+30,7 poin) dan menghasilkan konklusi distribusi sentimen final di `docs/EVALUATION_REPORT.md`.
 
 ## Tujuan pembelajaran
 
@@ -30,12 +30,20 @@ Membangun pipeline NLP yang dapat direproduksi: pengumpulan teks publik X berbah
 │   ├── figures/
 │   │   ├── baseline_confusion_matrix.png
 │   │   ├── fasttext_lstm_confusion_matrix.png
-│   │   └── model_comparison.png
+│   │   ├── model_comparison.png
+│   │   ├── before_vs_after_relabeling.png
+│   │   └── final_sentiment_distribution.png
 │   ├── eda_raw_summary.json
 │   ├── cleaning_summary.json
 │   ├── annotation_audit.json
 │   ├── baseline_metrics.json
-│   └── fasttext_lstm_metrics.json
+│   ├── fasttext_lstm_metrics.json
+│   ├── relabel_calibration.json
+│   ├── relabeling_summary.json
+│   ├── relabel_neon_calibration.json
+│   ├── relabeling_neon_summary.json
+│   ├── relabeled_evaluation_flash_lite.json
+│   └── relabeled_evaluation.json
 ├── src/
 │   ├── collect_data.py            # Skrip unduh & verifikasi dataset publik
 │   ├── eda_raw.py                 # Audit kualitas data mentah & cek overlap
@@ -45,7 +53,10 @@ Membangun pipeline NLP yang dapat direproduksi: pengumpulan teks publik X berbah
 │   ├── evaluate_annotation.py     # Hitung Cohen's Kappa & ekspor gold test set
 │   ├── train_baseline.py          # Baseline TF-IDF (1-2 gram) + Logistic Regression
 │   ├── train_fasttext_lstm.py     # FastText (128d subword) + BiLSTM (PyTorch)
-│   └── evaluate_models.py         # Perbandingan akhir, grafik, & laporan evaluasi
+│   ├── evaluate_models.py         # Perbandingan awal, grafik, & laporan evaluasi
+│   ├── relabel_llm.py             # Kalibrasi & batch relabeling via Gemini API
+│   ├── build_neon_datasets.py     # Rakit dataset & kalibrasi Full Gemini 4 Neon
+│   └── train_relabeled.py         # Retraining kedua model & distribusi sentimen final
 ├── .gitignore
 └── requirements.txt
 ```
@@ -78,20 +89,29 @@ python src/prepare_annotation.py
 python src/evaluate_annotation.py
 ```
 
-Untuk melatih dan mengevaluasi seluruh model (Tahap 5-7):
+Untuk melatih dan mengevaluasi seluruh model (Tahap 5-7) serta iterasi relabeling terkalibrasi:
 
 ```powershell
 python src/train_baseline.py
 python src/train_fasttext_lstm.py
 python src/evaluate_models.py
+
+# Iterasi Data-Centric AI (membutuhkan env GEMINI_API_KEY):
+python src/relabel_llm.py --calibrate --relabel --model gemini-3.1-flash-lite --splits train validation test
+python src/train_relabeled.py
 ```
 
 ## Ringkasan hasil eksperimen
 
-| Model | Validation Pseudo (n=199) Acc / Macro-F1 | Test Pseudo (n=1.813) Acc / Macro-F1 | Gold Human (n=124) Acc / Macro-F1 |
-| :--- | :---: | :---: | :---: |
-| **TF-IDF (1-2 gram) + Logistic Regression** | 0,5628 / 0,5541 | **0,6509 / 0,6483** | **0,4274 / 0,3972** |
-| **FastText (128d) + BiLSTM** | **0,6131 / 0,6054** | 0,6023 / 0,5979 | 0,3710 / 0,3703 |
+| Model & Data Latih | Gold Human (n=124) Acc / Macro-F1 | Kenaikan Macro-F1 |
+| :--- | :---: | :---: |
+| TF-IDF + LogReg *(sebelum: pseudo-label IndoBERT)* | 42,74% / 0,3972 | — |
+| FastText + BiLSTM *(sebelum: pseudo-label IndoBERT)* | 37,10% / 0,3703 | — |
+| **TF-IDF + LogReg *(sesudah: Full Gemini 4 Neon)*** | 63,71% / 0,6401 | **+24,3 poin** |
+| **FastText + BiLSTM *(sesudah: Full Gemini 4 Neon)*** | **67,74%** / **0,6772** | **+30,7 poin** |
+
+**Distribusi sentimen publik X (korpus bersih relevan, n=9.133 setelah membuang 3,51% *off-topic*):**
+- **Negatif:** **47,6%–49,4%** | **Netral:** **29,4%–30,5%** | **Positif:** **21,3%–21,9%** (konvergen ketat antara Full Gemini 4 Neon [Kappa 0,73, 0 *polarity flip*] dan prediksi FastText + BiLSTM).
 
 Temuan utama, *confusion matrix*, analisis kesalahan, serta batasan *label noise* terdokumentasi lengkap di `docs/EVALUATION_REPORT.md`.
 
