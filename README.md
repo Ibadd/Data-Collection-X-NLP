@@ -2,7 +2,52 @@
 
 Membangun pipeline NLP yang dapat direproduksi: pengumpulan teks publik X berbahasa Indonesia, pembersihan dan anotasi, lalu klasifikasi sentimen **positif**, **negatif**, dan **netral**. Topik yang diangkat adalah sentimen publik terhadap Presiden Indonesia saat ini (Prabowo Subianto).
 
-> **Status:** Tahap 1 sampai 7 + Iterasi *Data-Centric AI* (**Full Gemini 4 Neon Relabeling** & Retraining) selesai. Pembersihan label latih melonjakkan Macro-F1 BiLSTM pada `test_gold` manusia dari **0,3703** menjadi **0,6772** (+30,7 poin) dan menghasilkan konklusi distribusi sentimen final di `docs/EVALUATION_REPORT.md`.
+> **Status:** Tahap 1 sampai 7 + Iterasi *Data-Centric AI* (**Full Gemini 4 Neon Relabeling** & Retraining) selesai. Pembersihan label latih melonjakkan Macro-F1 BiLSTM pada `test_gold` manusia dari **0,3703** menjadi **0,6772** (+30,7 poin) dan menghasilkan konklusi distribusi sentimen final di [`docs/EVALUATION_REPORT.md`](docs/EVALUATION_REPORT.md).
+
+## Ringkasan Hasil & Visualisasi
+
+### 1. Distribusi Sentimen Publik X (Korpus Bersih Relevan, n = 9.133)
+
+Setelah menyaring **3,51%** konten *off-topic* dan mengoreksi *label noise* bawaan dengan **Full Gemini 4 Neon** (kalibrasi pada `test_gold` manusia: **Accuracy 82,3%**, **Cohen's Kappa 0,7306**, **0 *polarity flip***), distribusi sentimen publik X terhadap Presiden Prabowo konvergen ketat pada:
+- **Negatif:** **47,6%–49,4%**
+- **Netral:** **29,4%–30,5%**
+- **Positif:** **21,3%–21,9%**
+
+![Distribusi Sentimen Publik X terhadap Presiden Prabowo](reports/figures/final_sentiment_distribution.png)
+
+### 2. Dampak Pembersihan Label (*Data-Centric AI*): Sebelum vs Sesudah
+
+| Model & Data Latih | Gold Human (n=124) Acc / Macro-F1 | Kenaikan Macro-F1 |
+| :--- | :---: | :---: |
+| TF-IDF + LogReg *(sebelum: pseudo-label IndoBERT)* | 42,74% / 0,3972 | — |
+| FastText + BiLSTM *(sebelum: pseudo-label IndoBERT)* | 37,10% / 0,3703 | — |
+| **TF-IDF + LogReg *(sesudah: Full Gemini 4 Neon)*** | 63,71% / 0,6401 | **+24,3 poin** |
+| **FastText + BiLSTM *(sesudah: Full Gemini 4 Neon)*** | **67,74%** / **0,6772** | **+30,7 poin** |
+
+![Dampak Pembersihan Label Sebelum vs Sesudah](reports/figures/before_vs_after_relabeling.png)
+
+<details>
+<summary>Lihat grafik tambahan Tahap 5–6 (Perbandingan Awal & Confusion Matrix)</summary>
+
+![Perbandingan Model Tahap 5-6](reports/figures/model_comparison.png)
+![Confusion Matrix Baseline TF-IDF + LogReg](reports/figures/baseline_confusion_matrix.png)
+![Confusion Matrix FastText + BiLSTM](reports/figures/fasttext_lstm_confusion_matrix.png)
+
+</details>
+
+### 3. Alur Pipeline End-to-End
+
+```mermaid
+flowchart LR
+    A["Dataset Publik X<br/>(10.660 baris)"] --> B["Pembersihan & Audit Leakage<br/>(9.465 baris unik)"]
+    B --> C["Audit Manual Blind<br/>(test_gold: 124 relevan)"]
+    B --> D["Model Awal<br/>(Pseudo-label: F1 0,37–0,40)"]
+    B --> E["Full Gemini 4 Neon Relabeling<br/>(Kappa 0,73 | 9.133 relevan)"]
+    E --> F["Retraining TF-IDF & BiLSTM<br/>(Gold F1 naik ke 0,68)"]
+    C --> D
+    C --> E
+    C --> F
+```
 
 ## Tujuan pembelajaran
 
@@ -101,21 +146,9 @@ python src/relabel_llm.py --calibrate --relabel --model gemini-3.1-flash-lite --
 python src/train_relabeled.py
 ```
 
-## Ringkasan hasil eksperimen
+Temuan utama, *confusion matrix*, analisis kesalahan, serta batasan *label noise* terdokumentasi lengkap di [`docs/EVALUATION_REPORT.md`](docs/EVALUATION_REPORT.md).
 
-| Model & Data Latih | Gold Human (n=124) Acc / Macro-F1 | Kenaikan Macro-F1 |
-| :--- | :---: | :---: |
-| TF-IDF + LogReg *(sebelum: pseudo-label IndoBERT)* | 42,74% / 0,3972 | — |
-| FastText + BiLSTM *(sebelum: pseudo-label IndoBERT)* | 37,10% / 0,3703 | — |
-| **TF-IDF + LogReg *(sesudah: Full Gemini 4 Neon)*** | 63,71% / 0,6401 | **+24,3 poin** |
-| **FastText + BiLSTM *(sesudah: Full Gemini 4 Neon)*** | **67,74%** / **0,6772** | **+30,7 poin** |
-
-**Distribusi sentimen publik X (korpus bersih relevan, n=9.133 setelah membuang 3,51% *off-topic*):**
-- **Negatif:** **47,6%–49,4%** | **Netral:** **29,4%–30,5%** | **Positif:** **21,3%–21,9%** (konvergen ketat antara Full Gemini 4 Neon [Kappa 0,73, 0 *polarity flip*] dan prediksi FastText + BiLSTM).
-
-Temuan utama, *confusion matrix*, analisis kesalahan, serta batasan *label noise* terdokumentasi lengkap di `docs/EVALUATION_REPORT.md`.
-
-Detail sumber, skema kolom, lisensi (`CC BY-NC-SA 4.0`), dan temuan awal kualitas label terdokumentasi di `docs/DATA_CARD.md`.
+Detail sumber, skema kolom, lisensi (`CC BY-NC-SA 4.0`), dan temuan awal kualitas label terdokumentasi di [`docs/DATA_CARD.md`](docs/DATA_CARD.md).
 
 Untuk membuka JupyterLab:
 
