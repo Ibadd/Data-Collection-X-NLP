@@ -1,6 +1,6 @@
 # Analisis Sentimen Media Sosial Berbahasa Indonesia
 
-Proyek portofolio untuk membangun pipeline NLP yang dapat direproduksi: pengumpulan teks publik berbahasa Indonesia, pembersihan dan anotasi, lalu klasifikasi sentimen **positif**, **negatif**, dan **netral**. Topik awal yang diusulkan adalah sentimen publik terhadap kendaraan listrik di Indonesia.
+Membangun pipeline NLP yang dapat direproduksi: pengumpulan teks publik berbahasa Indonesia, pembersihan dan anotasi, lalu klasifikasi sentimen **positif**, **negatif**, dan **netral**. Topik awal yang diusulkan adalah sentimen publik terhadap kendaraan listrik di Indonesia.
 
 > **Status:** tahap setup lingkungan. Dataset belum dikumpulkan, belum ada data yang dianotasi, dan belum ada model yang dilatih.
 
