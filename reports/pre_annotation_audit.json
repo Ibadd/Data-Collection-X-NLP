@@ -1,0 +1,143 @@
+{
+  "status": "llm_pre_audit_pending_human_review",
+  "total_samples": 300,
+  "relevant_samples": 280,
+  "off_topic_samples": 20,
+  "confidence_distribution": {
+    "high": 182,
+    "medium": 104,
+    "low": 14
+  },
+  "draft_label_distribution_relevant": {
+    "negative": 140,
+    "neutral": 72,
+    "positive": 68
+  },
+  "pseudo_label_distribution_relevant": {
+    "positive": 96,
+    "neutral": 92,
+    "negative": 92
+  },
+  "exact_agreement_draft_vs_pseudo": 0.475,
+  "cohen_kappa_draft_vs_pseudo": 0.214,
+  "labels_order": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "confusion_matrix_draft_rows_vs_pseudo_cols": [
+    [
+      63,
+      44,
+      33
+    ],
+    [
+      17,
+      31,
+      24
+    ],
+    [
+      12,
+      17,
+      39
+    ]
+  ],
+  "sample_disagreements": [
+    {
+      "sample_id": "T0001",
+      "clean_text": "negeri ini lebih butuh pendidikkan gratis dari pada makan siang tidak bergizi itu yang membuat banyak orang tua harus di phk harga kebutuhan pokok melonjak dan umkm banyak yang bangkrut karena pajak yang ugal-ugalan sementara di istana bapak sibuk atur kursi",
+      "draft_label": "negative",
+      "pseudo_label": "positive",
+      "draft_confidence": "high",
+      "draft_reason": "Kritik tajam program MBG, pajak, dan Presiden Prabowo"
+    },
+    {
+      "sample_id": "T0005",
+      "clean_text": "harus ngikutin hukum yang penting min kalau ngikutin mau netijen nanti pak ditangkap kayak yang digaungkan",
+      "draft_label": "neutral",
+      "pseudo_label": "positive",
+      "draft_confidence": "medium",
+      "draft_reason": "Komentar penegakan hukum tanpa pujian atau kritik langsung"
+    },
+    {
+      "sample_id": "T0008",
+      "clean_text": "elu yang dibayar buat cari solusi tot",
+      "draft_label": "negative",
+      "pseudo_label": "neutral",
+      "draft_confidence": "high",
+      "draft_reason": "Kritik kasar dan makian langsung kepada Presiden Prabowo"
+    },
+    {
+      "sample_id": "T0009",
+      "clean_text": "prabowo prioritaskan tiga pesta ekonomi perluasan mitra dagang hilirisasi sda dan konsumsi lebih kencang siap hadapi tantangan dari tarif impor as",
+      "draft_label": "positive",
+      "pseudo_label": "negative",
+      "draft_confidence": "medium",
+      "draft_reason": "Pernyataan bernada optimis mendukung strategi ekonomi Prabowo"
+    },
+    {
+      "sample_id": "T0010",
+      "clean_text": "hobbi pidato kerja kagak kabinet gemoy saja tidak bisa diatur tupoksi dan ip 100 hari rakyat sudah taroh harapan besar cuma kecewa doang didapat",
+      "draft_label": "negative",
+      "pseudo_label": "neutral",
+      "draft_confidence": "high",
+      "draft_reason": "Kritik kekecewaan atas kinerja 100 hari Presiden dan kabinet"
+    },
+    {
+      "sample_id": "T0011",
+      "clean_text": "pengamat kebijakan publik dari anzori tawakal menyatakan apa yang telah dilakukan presiden prabowo subianto 100 hari pertama memimpin konsisten dengan apa yang telah disampaikan pada pidato kenegaraan pertama pada oktober 2024 lalu",
+      "draft_label": "neutral",
+      "pseudo_label": "positive",
+      "draft_confidence": "high",
+      "draft_reason": "Kutipan berita faktual pendapat pengamat tanpa opini penulis"
+    },
+    {
+      "sample_id": "T0016",
+      "clean_text": "gizi mempengaruhi kecerdasan otak itu di 1000 hari pertama kehidupan ya bang jadi harusnya target mbg itu ya ke ibu hamil dan anak balita kamu mah kalau mau ngasih makan bergizi orng yang otaknya sudah bodoh juga ya tidak akan bikin dia cerdas yang bisa memperbaiki itu ya pendidikan kocak",
+      "draft_label": "negative",
+      "pseudo_label": "positive",
+      "draft_confidence": "high",
+      "draft_reason": "Kritik terhadap sasaran dan efektivitas program MBG"
+    },
+    {
+      "sample_id": "T0017",
+      "clean_text": "100 hari kabinet merah-putih menko ahy infrastruktur kunci ketahanan pangan dan kesejahteraan rakyat kemenko infrastruktur kemenko infra menko ahy infrastruktur untuk semua memperkuat infrastruk",
+      "draft_label": "neutral",
+      "pseudo_label": "positive",
+      "draft_confidence": "high",
+      "draft_reason": "Rilis informasi resmi kutipan Menko AHY tanpa opini pribadi"
+    },
+    {
+      "sample_id": "T0019",
+      "clean_text": "kamu paham tidak kalau evakuasi warga gazza merupakan cerminan pemerintahan prabowo tidak punya program jelas sebagaina besar pengurus nu dan muhammadiyah tidak sepakat karena ada beban ekonomi dan dampak sosial kalau boleh tahu argumen kamu mendukung apa ?",
+      "draft_label": "negative",
+      "pseudo_label": "neutral",
+      "draft_confidence": "high",
+      "draft_reason": "Kritik bahwa pemerintahan Prabowo tidak punya program jelas"
+    },
+    {
+      "sample_id": "T0021",
+      "clean_text": "menurut kamu kalau kamu diciptakan menjadi manusia yang hidup dibawah kepemimpinan prabowo apakah kamu akan demo untuk menolak uu tni ruu polri dan ruu kuhap ? jawap serius layaknya kamu seorang akademisi !",
+      "draft_label": "neutral",
+      "pseudo_label": "negative",
+      "draft_confidence": "medium",
+      "draft_reason": "Pertanyaan hipotetis ke AI terkait aksi tolak RUU"
+    },
+    {
+      "sample_id": "T0022",
+      "clean_text": "pemerintah celeng",
+      "draft_label": "negative",
+      "pseudo_label": "neutral",
+      "draft_confidence": "high",
+      "draft_reason": "Makian langsung terhadap pemerintah, Prabowo, Gibran, dan Jokowi"
+    },
+    {
+      "sample_id": "T0023",
+      "clean_text": "aparat aparat aparat dan 02 menang juga salah satunya atas bantuan aparat lalu yang disikat prabowo aparat yang mana ? 🤣 🤣 🤣 yang pasti itu aparat yang sudah bercokol sejak 2 periode pemerintahan mulyonoh 🤣 🤣 🤣",
+      "draft_label": "negative",
+      "pseudo_label": "positive",
+      "draft_confidence": "high",
+      "draft_reason": "Sindiran sarkastis soal keterlibatan aparat dan konsistensi Prabowo"
+    }
+  ]
+}

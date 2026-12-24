@@ -3,5 +3,9 @@ __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 data/raw/
+data/interim/*.parquet
+data/interim/*.csv
+data/interim/*.xlsx
+data/processed/*.parquet
 models/
 .env

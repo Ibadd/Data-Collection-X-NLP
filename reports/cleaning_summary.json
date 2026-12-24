@@ -1,0 +1,85 @@
+{
+  "splits": {
+    "train": {
+      "rows_before": 8030,
+      "dropped_empty": 51,
+      "dropped_in_split_duplicate": 526,
+      "dropped_cross_split_leakage": 0,
+      "rows_after": 7453,
+      "label_distribution_after": {
+        "positive": 2626,
+        "negative": 2462,
+        "neutral": 2365
+      },
+      "output_file": "data/interim/train_clean.parquet"
+    },
+    "validation": {
+      "rows_before": 622,
+      "dropped_empty": 0,
+      "dropped_in_split_duplicate": 10,
+      "dropped_cross_split_leakage": 413,
+      "rows_after": 199,
+      "label_distribution_after": {
+        "positive": 75,
+        "neutral": 72,
+        "negative": 52
+      },
+      "output_file": "data/interim/validation_clean.parquet"
+    },
+    "test": {
+      "rows_before": 2008,
+      "dropped_empty": 14,
+      "dropped_in_split_duplicate": 53,
+      "dropped_cross_split_leakage": 128,
+      "rows_after": 1813,
+      "label_distribution_after": {
+        "positive": 633,
+        "negative": 613,
+        "neutral": 567
+      },
+      "output_file": "data/interim/test_clean.parquet"
+    }
+  },
+  "samples": [
+    {
+      "original_text": "@urmoodboostyy @balabalabilibul @prillyyla @prabowo @aniesbaswedan Hahaha emang bner orang desa ga main saham, udah pro rakyat aja lu kritik, itu udah lama pemutihan umkm, ambruknya barusan",
+      "clean_text": "hahaha memang benar orang desa tidak main saham sudah pro rakyat saja kamu kritik itu sudah lama pemutihan umkm ambruknya barusan",
+      "sentiment_label": "neutral"
+    },
+    {
+      "original_text": "gak pernah terbayang di pikiran gua presiden indonesia dibecandain punya hubungan spesial sama ajudannya anying kocak beut ni indonesia, presiden ga ada bener2 nya diliat2",
+      "clean_text": "tidak pernah terbayang di pikiran saya presiden indonesia dibecandain punya hubungan spesial sama ajudannya anying kocak banget ni indonesia presiden tidak ada bener2 nya diliat2",
+      "sentiment_label": "neutral"
+    },
+    {
+      "original_text": "Aelah pantes komen2 si pro pada \"yaelah baru 100 hari, sabar\" \"dipikir presiden kayak ketua kelas\" \"mahasew4\" 🙂",
+      "clean_text": "aelah pantes komen2 si pro pada yaelah baru 100 hari sabar dipikir presiden kayak ketua kelas mahasew4 🙂",
+      "sentiment_label": "positive"
+    },
+    {
+      "original_text": "@48RequestHour MOT sama JOT gaada bedanya ini 48g  kebanyakan janji manis anjr  kek kampanye presiden",
+      "clean_text": "mot sama jot tidak ada bedanya ini 48g kebanyakan janji manis anjr kek kampanye presiden",
+      "sentiment_label": "positive"
+    },
+    {
+      "original_text": "@lulukhamidah Layak masuk dalam daftar reshuflle 100 Hari kinerja Kabinet Presiden @prabowo",
+      "clean_text": "layak masuk dalam daftar reshuflle 100 hari kinerja kabinet presiden",
+      "sentiment_label": "positive"
+    },
+    {
+      "original_text": "@bacottetangga__ pak @prabowo @gibran_tweet @Gerindra .... ini contoh rakyat Indonesia yang sangat mencintai negaranya ‼️ 👍",
+      "clean_text": "pak ini contoh rakyat indonesia yang sangat mencintai negaranya ! 👍",
+      "sentiment_label": "positive"
+    },
+    {
+      "original_text": "Perang tarif dagang itu hanya akal akalan untuk pencitraan Prabowo seolah ada kinerjanya, padahal tarif dagang akal akalan.\nHingga hari ini belum terlihat kinerjanya baik para Mentri pembantunya juga.\nSemua untuk menutupi kegagalan kinerjanya yg tak pernah dituntaskan, hukum dll.",
+      "clean_text": "perang tarif dagang itu hanya akal akalan untuk pencitraan prabowo seolah ada kinerjanya padahal tarif dagang akal akalan hingga hari ini belum terlihat kinerjanya baik para mentri pembantunya juga semua untuk menutupi kegagalan kinerjanya yang tidak pernah dituntaskan hukum dll",
+      "sentiment_label": "neutral"
+    },
+    {
+      "original_text": "@sekcation @mhuseinali Serius 10 tahun PDIP yg rusakin negara ini? Apa kebijakan presiden yg diatur oleh PDIP yg sampe salah banget menurut lu?\nCek semua menteri selama 10 tahun apa ada kader PDIP yg posisinya sangat startegis seperti BUMN?",
+      "clean_text": "serius 10 tahun pdip yang rusakin negara ini ? apa kebijakan presiden yang diatur oleh pdip yang sampe salah banget menurut kamu ? cek semua menteri selama 10 tahun apa ada kader pdip yang posisinya sangat startegis seperti bumn ?",
+      "sentiment_label": "negative"
+    }
+  ]
+}

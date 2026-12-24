@@ -1,0 +1,337 @@
+{
+  "model": "FastText (skip-gram 128d, subword 3-6) + BiLSTM (masked mean+max pool)",
+  "device": "cpu",
+  "train_rows": 7453,
+  "vocab_size": 21412,
+  "best_epoch": 1,
+  "best_val_macro_f1": 0.6054,
+  "training_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.9726,
+      "val_macro_f1": 0.6054
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.7594,
+      "val_macro_f1": 0.5431
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5702,
+      "val_macro_f1": 0.554
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.4278,
+      "val_macro_f1": 0.5697
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.3175,
+      "val_macro_f1": 0.5531
+    }
+  ],
+  "labels_order": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "metrics": {
+    "validation_pseudo": {
+      "rows": 199,
+      "accuracy": 0.6131,
+      "macro_f1": 0.6054,
+      "weighted_f1": 0.606,
+      "confusion_matrix": [
+        [
+          31,
+          6,
+          15
+        ],
+        [
+          12,
+          33,
+          27
+        ],
+        [
+          7,
+          10,
+          58
+        ]
+      ],
+      "classification_report": {
+        "negative": {
+          "precision": 0.62,
+          "recall": 0.5961538461538461,
+          "f1-score": 0.6078431372549019,
+          "support": 52.0
+        },
+        "neutral": {
+          "precision": 0.673469387755102,
+          "recall": 0.4583333333333333,
+          "f1-score": 0.5454545454545454,
+          "support": 72.0
+        },
+        "positive": {
+          "precision": 0.58,
+          "recall": 0.7733333333333333,
+          "f1-score": 0.6628571428571428,
+          "support": 75.0
+        },
+        "accuracy": 0.6130653266331658,
+        "macro avg": {
+          "precision": 0.6244897959183673,
+          "recall": 0.6092735042735042,
+          "f1-score": 0.60538494185553,
+          "support": 199.0
+        },
+        "weighted avg": {
+          "precision": 0.6242703312480771,
+          "recall": 0.6130653266331658,
+          "f1-score": 0.6060043021319994,
+          "support": 199.0
+        }
+      }
+    },
+    "test_pseudo": {
+      "rows": 1813,
+      "accuracy": 0.6023,
+      "macro_f1": 0.5979,
+      "weighted_f1": 0.6001,
+      "confusion_matrix": [
+        [
+          313,
+          183,
+          117
+        ],
+        [
+          99,
+          321,
+          147
+        ],
+        [
+          70,
+          105,
+          458
+        ]
+      ],
+      "classification_report": {
+        "negative": {
+          "precision": 0.6493775933609959,
+          "recall": 0.5106035889070146,
+          "f1-score": 0.5716894977168949,
+          "support": 613.0
+        },
+        "neutral": {
+          "precision": 0.5270935960591133,
+          "recall": 0.5661375661375662,
+          "f1-score": 0.5459183673469388,
+          "support": 567.0
+        },
+        "positive": {
+          "precision": 0.6343490304709142,
+          "recall": 0.7235387045813586,
+          "f1-score": 0.6760147601476014,
+          "support": 633.0
+        },
+        "accuracy": 0.6023166023166023,
+        "macro avg": {
+          "precision": 0.6036067399636744,
+          "recall": 0.6000932865419798,
+          "f1-score": 0.5978742084038117,
+          "support": 1813.0
+        },
+        "weighted avg": {
+          "precision": 0.605887186974019,
+          "recall": 0.6023166023166023,
+          "f1-score": 0.6000544509429688,
+          "support": 1813.0
+        }
+      }
+    },
+    "test_gold_human": {
+      "rows": 124,
+      "accuracy": 0.371,
+      "macro_f1": 0.3703,
+      "weighted_f1": 0.3797,
+      "confusion_matrix": [
+        [
+          18,
+          19,
+          19
+        ],
+        [
+          7,
+          14,
+          13
+        ],
+        [
+          4,
+          16,
+          14
+        ]
+      ],
+      "classification_report": {
+        "negative": {
+          "precision": 0.6206896551724138,
+          "recall": 0.32142857142857145,
+          "f1-score": 0.4235294117647059,
+          "support": 56.0
+        },
+        "neutral": {
+          "precision": 0.2857142857142857,
+          "recall": 0.4117647058823529,
+          "f1-score": 0.3373493975903614,
+          "support": 34.0
+        },
+        "positive": {
+          "precision": 0.30434782608695654,
+          "recall": 0.4117647058823529,
+          "f1-score": 0.35,
+          "support": 34.0
+        },
+        "accuracy": 0.3709677419354839,
+        "macro avg": {
+          "precision": 0.40358392232455204,
+          "recall": 0.38165266106442575,
+          "f1-score": 0.37029293645168915,
+          "support": 124.0
+        },
+        "weighted avg": {
+          "precision": 0.44210268137820496,
+          "recall": 0.3709677419354839,
+          "f1-score": 0.37973811755561143,
+          "support": 124.0
+        }
+      }
+    }
+  },
+  "gold_high_confidence_errors": [
+    {
+      "sample_id": "T0017",
+      "clean_text": "100 hari kabinet merah-putih menko ahy infrastruktur kunci ketahanan pangan dan kesejahteraan rakyat kemenko infrastruktur kemenko infra menko ahy infrastruktur untuk semua memperkuat infrastruk",
+      "human_label": "neutral",
+      "pseudo_label": "positive",
+      "pred_label": "positive",
+      "pred_confidence": 0.953
+    },
+    {
+      "sample_id": "T0027",
+      "clean_text": "repost halo sahabat frekuensi selama perjalanan 100 hari masa kerja pemerintahan presiden prabowo subianto dan wakil presiden gibran rakabuming raka kementerian komdigi berkomitmen untuk terus mendukung percepatan transformasi digital indonesia 1 kemkomdigi",
+      "human_label": "neutral",
+      "pseudo_label": "positive",
+      "pred_label": "positive",
+      "pred_confidence": 0.9236
+    },
+    {
+      "sample_id": "T0112",
+      "clean_text": "ibu2 ini pantas skali dapat bantuan untuk dia dan anak2nya plus pendidikan gratis untuk anak-anak nya",
+      "human_label": "neutral",
+      "pseudo_label": "positive",
+      "pred_label": "positive",
+      "pred_confidence": 0.9088
+    },
+    {
+      "sample_id": "T0204",
+      "clean_text": "bendungan karya kita memasuki 100 hari kerja presiden prabowo dan kementerian bumn waskita karya terus berkontribusi dalam pembangunan infrastruktur indonesia seperti salah satunya adalah dengan membangun bendungan-bendungan besar di indonesia",
+      "human_label": "neutral",
+      "pseudo_label": "positive",
+      "pred_label": "positive",
+      "pred_confidence": 0.9062
+    },
+    {
+      "sample_id": "T0118",
+      "clean_text": "pemerintah punya tanggung jawab melindungi mengayomi masyarakat sesuai sumpah dan uud yang berlaku pemerintah dalam hal ini presiden dipilih langsung oleh rakyat maka dari itu rakyat berhak menuntut janji kampanye presiden untuk memenuhi janjinya berjuang demi rakyat",
+      "human_label": "neutral",
+      "pseudo_label": "positive",
+      "pred_label": "positive",
+      "pred_confidence": 0.8922
+    },
+    {
+      "sample_id": "T0152",
+      "clean_text": "strategi ekonomi prabowo perluas jaringan dagang hilirisasi sda dioptimalkan dan konsumsi lokal diperkuat",
+      "human_label": "positive",
+      "pseudo_label": "neutral",
+      "pred_label": "neutral",
+      "pred_confidence": 0.8168
+    },
+    {
+      "sample_id": "T0103",
+      "clean_text": "tiga jurus prabowo strategi abisius solusi tertunda ? strategi tiga jurus yang diajukan prabowo makan bergizi gratis hilirisasi industri dan keinginan bergabung dengan brics merupakan langkah ambisius yang menunjukkan orientasi jangka panjang dan keberanian menghadapi tekanan eksternal seperti tarif impor dari amerika serikat namun pendekatan ini terkesan terlalu struktural dan makro sementara tantangan yang dihadapi bersifat segera dan taktis misalnya program makan bergizi memang vital untuk pembangunan sdm tetapi dampaknya baru akan terlihat dalam satu generasi ke depan bukan dalam waktu dekat saat tekanan tarif as sudah berlangsung sementara itu hilirisasi kerap dianggap sebagai jalan pintas menaikkan pendapatan negara tetapi sering kali tidak diiringi dengan pembangunan kapasitas teknologi dalam negeri sehingga tetap menyisakan ketergantungan pada teknologi dan modal asing lebih jauh rencana bergabung dengan brics mengandung risiko geopolitik yang tidak ringan jika tidak dikalkulasi secara hati-hati langkah ini dapat menimbulkan ketegangan dengan mitra tradisional seperti amerika serikat dan uni eropa terutama jika brics dipersepsikan sebagai blok tandingan terhadap dominasi barat dalam konteks ini indonesia harus cermat menyeimbangkan kepentingan nasional dengan dinamika kekuatan global bukan sekadar melakukan diversifikasi mitra dagang secara simbolik tanpa strategi mitigasi yang fleksibel berbasis inovasi domestik dan diplomasi perdagangan canggih ketiga jurus tersebut bisa menjadi retorika politik yang menjanjikan namun kurang tajam dalam menjawab urgensi permasalahan tarif hari ini indonesia gelap peringatan darurat",
+      "human_label": "negative",
+      "pseudo_label": "negative",
+      "pred_label": "positive",
+      "pred_confidence": 0.8022
+    },
+    {
+      "sample_id": "T0192",
+      "clean_text": "presiden prabowo bawa strategi ekonomi baru memperluas mitra hilirisasi sda penguatan konsumsi domestik hadapi tarif as",
+      "human_label": "positive",
+      "pseudo_label": "neutral",
+      "pred_label": "neutral",
+      "pred_confidence": 0.7872
+    },
+    {
+      "sample_id": "T0218",
+      "clean_text": "janji kampanye memang harus dipenuhi ? jokowi sudah membuktikan tidak harus dan tetap mulus jadi presiden selama 10 tahun",
+      "human_label": "negative",
+      "pseudo_label": "positive",
+      "pred_label": "positive",
+      "pred_confidence": 0.7836
+    },
+    {
+      "sample_id": "T0134",
+      "clean_text": "presiden prabowo lakukan gebrakan ekonomi mitra dagang lebih banyak hilirisasi sda konsumsi lokal diperkuat hadapi tarif",
+      "human_label": "positive",
+      "pseudo_label": "neutral",
+      "pred_label": "neutral",
+      "pred_confidence": 0.7738
+    },
+    {
+      "sample_id": "T0113",
+      "clean_text": "simpan video ini sebagai bukti rekam jejak digital untuk bahan menagih daftar janji-janji prabowo semoga akan ter-bukti ter wujud tidak lama lagi kita rakyat indonesia akan hidup di zaman serba gratiis ! semoga tidak bohong 👍 🏼 🥸 😇 🤩",
+      "human_label": "negative",
+      "pseudo_label": "negative",
+      "pred_label": "positive",
+      "pred_confidence": 0.7732
+    },
+    {
+      "sample_id": "T0001",
+      "clean_text": "negeri ini lebih butuh pendidikkan gratis dari pada makan siang tidak bergizi itu yang membuat banyak orang tua harus di phk harga kebutuhan pokok melonjak dan umkm banyak yang bangkrut karena pajak yang ugal-ugalan sementara di istana bapak sibuk atur kursi",
+      "human_label": "negative",
+      "pseudo_label": "positive",
+      "pred_label": "positive",
+      "pred_confidence": 0.7717
+    },
+    {
+      "sample_id": "T0186",
+      "clean_text": "langkah yang dapat segera dilakukan oleh presiden agar program prioritasnya terlaksana 1 evaluasi kinerja-performa kabinet mp 2 reformasi aparatur dan lembaga penegak hukum polri kejaksaan pengadilan insya allah indonesia lebih adil makmur-sejahtera segera tercapai",
+      "human_label": "neutral",
+      "pseudo_label": "positive",
+      "pred_label": "positive",
+      "pred_confidence": 0.7489
+    },
+    {
+      "sample_id": "T0184",
+      "clean_text": "prabowo siap menggebrak ekonomi dengan mitra dagang luas hilirisasi sumber daya konsumsi domestik hadapi tarif as",
+      "human_label": "positive",
+      "pseudo_label": "positive",
+      "pred_label": "neutral",
+      "pred_confidence": 0.7455
+    },
+    {
+      "sample_id": "T0265",
+      "clean_text": "prabowo siap lakukan tiga gebrakan ekonomi demi lawan tarif as mitra dagang diperluas sda dioptimalisasi konsumsi lokal diperkuat",
+      "human_label": "positive",
+      "pseudo_label": "negative",
+      "pred_label": "neutral",
+      "pred_confidence": 0.7278
+    }
+  ],
+  "artifacts": {
+    "fasttext_path": "models/fasttext_id.model",
+    "lstm_path": "models/fasttext_bilstm.pt",
+    "figure_path": "reports/figures/fasttext_lstm_confusion_matrix.png"
+  }
+}

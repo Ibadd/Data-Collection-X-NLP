@@ -1,0 +1,132 @@
+{
+  "total_rows": 10660,
+  "total_unique_original_text": 10512,
+  "total_duplicate_original_text": 148,
+  "cross_split_exact_overlap": {
+    "train_vs_validation": 9,
+    "train_vs_test": 17,
+    "validation_vs_test": 4
+  },
+  "overall_label_distribution": {
+    "positive": 3829,
+    "neutral": 3485,
+    "negative": 3346
+  },
+  "splits": {
+    "train": {
+      "rows": 8030,
+      "raw_columns": [
+        "original_text",
+        "final_text",
+        "sentiment",
+        "sentiment_label",
+        "__index_level_0__"
+      ],
+      "nulls": {
+        "original_text": 0,
+        "sentiment": 0,
+        "sentiment_label": 0
+      },
+      "empty_original_text": 0,
+      "exact_duplicate_original_text": 104,
+      "label_distribution": {
+        "positive": 2898,
+        "neutral": 2622,
+        "negative": 2510
+      },
+      "noise_counts": {
+        "has_url": 2496,
+        "has_mention": 4949,
+        "has_hashtag": 1493,
+        "has_html_entity": 370,
+        "has_emoji": 987,
+        "has_newline": 3182
+      },
+      "word_count_stats": {
+        "min": 1,
+        "p25": 15.0,
+        "median": 25.0,
+        "mean": 26.93,
+        "p75": 36.0,
+        "p95": 46.0,
+        "max": 488
+      }
+    },
+    "validation": {
+      "rows": 622,
+      "raw_columns": [
+        "text",
+        "labels",
+        "__index_level_0__"
+      ],
+      "nulls": {
+        "original_text": 0,
+        "sentiment": 0,
+        "sentiment_label": 0
+      },
+      "empty_original_text": 0,
+      "exact_duplicate_original_text": 8,
+      "label_distribution": {
+        "negative": 208,
+        "positive": 207,
+        "neutral": 207
+      },
+      "noise_counts": {
+        "has_url": 0,
+        "has_mention": 0,
+        "has_hashtag": 0,
+        "has_html_entity": 32,
+        "has_emoji": 86,
+        "has_newline": 0
+      },
+      "word_count_stats": {
+        "min": 2,
+        "p25": 14.0,
+        "median": 26.0,
+        "mean": 26.54,
+        "p75": 36.0,
+        "p95": 45.0,
+        "max": 249
+      }
+    },
+    "test": {
+      "rows": 2008,
+      "raw_columns": [
+        "original_text",
+        "final_text",
+        "sentiment",
+        "sentiment_label",
+        "__index_level_0__"
+      ],
+      "nulls": {
+        "original_text": 0,
+        "sentiment": 0,
+        "sentiment_label": 0
+      },
+      "empty_original_text": 0,
+      "exact_duplicate_original_text": 6,
+      "label_distribution": {
+        "positive": 724,
+        "neutral": 656,
+        "negative": 628
+      },
+      "noise_counts": {
+        "has_url": 598,
+        "has_mention": 1266,
+        "has_hashtag": 374,
+        "has_html_entity": 92,
+        "has_emoji": 207,
+        "has_newline": 781
+      },
+      "word_count_stats": {
+        "min": 2,
+        "p25": 15.0,
+        "median": 23.0,
+        "mean": 26.46,
+        "p75": 36.0,
+        "p95": 46.0,
+        "max": 280
+      }
+    }
+  }
+}

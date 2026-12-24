@@ -1,0 +1,517 @@
+{
+  "model": "TF-IDF (1-2 gram, emoji-aware) + LogisticRegression(class_weight=balanced)",
+  "train_rows": 7453,
+  "vocab_size": 25000,
+  "best_C": 0.25,
+  "tuning_validation_macro_f1": [
+    {
+      "C": 0.25,
+      "val_macro_f1": 0.5541
+    },
+    {
+      "C": 0.5,
+      "val_macro_f1": 0.5459
+    },
+    {
+      "C": 1.0,
+      "val_macro_f1": 0.545
+    },
+    {
+      "C": 2.0,
+      "val_macro_f1": 0.5338
+    },
+    {
+      "C": 4.0,
+      "val_macro_f1": 0.5269
+    }
+  ],
+  "labels_order": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "metrics": {
+    "validation_pseudo": {
+      "rows": 199,
+      "accuracy": 0.5628,
+      "macro_f1": 0.5541,
+      "weighted_f1": 0.5466,
+      "confusion_matrix": [
+        [
+          42,
+          4,
+          6
+        ],
+        [
+          22,
+          24,
+          26
+        ],
+        [
+          16,
+          13,
+          46
+        ]
+      ],
+      "classification_report": {
+        "negative": {
+          "precision": 0.525,
+          "recall": 0.8076923076923077,
+          "f1-score": 0.6363636363636364,
+          "support": 52.0
+        },
+        "neutral": {
+          "precision": 0.5853658536585366,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.4247787610619469,
+          "support": 72.0
+        },
+        "positive": {
+          "precision": 0.5897435897435898,
+          "recall": 0.6133333333333333,
+          "f1-score": 0.6013071895424836,
+          "support": 75.0
+        },
+        "accuracy": 0.5628140703517588,
+        "macro avg": {
+          "precision": 0.5667031478007089,
+          "recall": 0.5847863247863248,
+          "f1-score": 0.554149862322689,
+          "support": 199.0
+        },
+        "weighted avg": {
+          "precision": 0.5712417622823309,
+          "recall": 0.5628140703517588,
+          "f1-score": 0.5465980859450027,
+          "support": 199.0
+        }
+      }
+    },
+    "test_pseudo": {
+      "rows": 1813,
+      "accuracy": 0.6509,
+      "macro_f1": 0.6483,
+      "weighted_f1": 0.6504,
+      "confusion_matrix": [
+        [
+          452,
+          111,
+          50
+        ],
+        [
+          161,
+          317,
+          89
+        ],
+        [
+          131,
+          91,
+          411
+        ]
+      ],
+      "classification_report": {
+        "negative": {
+          "precision": 0.6075268817204301,
+          "recall": 0.7373572593800979,
+          "f1-score": 0.6661753868828297,
+          "support": 613.0
+        },
+        "neutral": {
+          "precision": 0.6107899807321773,
+          "recall": 0.5590828924162258,
+          "f1-score": 0.583793738489871,
+          "support": 567.0
+        },
+        "positive": {
+          "precision": 0.7472727272727273,
+          "recall": 0.6492890995260664,
+          "f1-score": 0.694843617920541,
+          "support": 633.0
+        },
+        "accuracy": 0.6508549365692223,
+        "macro avg": {
+          "precision": 0.6551965299084449,
+          "recall": 0.6485764171074634,
+          "f1-score": 0.6482709144310806,
+          "support": 1813.0
+        },
+        "weighted avg": {
+          "precision": 0.6573389596985133,
+          "recall": 0.6508549365692223,
+          "f1-score": 0.6504206133627325,
+          "support": 1813.0
+        }
+      }
+    },
+    "test_gold_human": {
+      "rows": 124,
+      "accuracy": 0.4274,
+      "macro_f1": 0.3972,
+      "weighted_f1": 0.4352,
+      "confusion_matrix": [
+        [
+          33,
+          16,
+          7
+        ],
+        [
+          13,
+          9,
+          12
+        ],
+        [
+          6,
+          17,
+          11
+        ]
+      ],
+      "classification_report": {
+        "negative": {
+          "precision": 0.6346153846153846,
+          "recall": 0.5892857142857143,
+          "f1-score": 0.6111111111111112,
+          "support": 56.0
+        },
+        "neutral": {
+          "precision": 0.21428571428571427,
+          "recall": 0.2647058823529412,
+          "f1-score": 0.23684210526315788,
+          "support": 34.0
+        },
+        "positive": {
+          "precision": 0.36666666666666664,
+          "recall": 0.3235294117647059,
+          "f1-score": 0.34375,
+          "support": 34.0
+        },
+        "accuracy": 0.4274193548387097,
+        "macro avg": {
+          "precision": 0.40518925518925514,
+          "recall": 0.39250700280112044,
+          "f1-score": 0.3972344054580897,
+          "support": 124.0
+        },
+        "weighted avg": {
+          "precision": 0.4458938910551813,
+          "recall": 0.4274193548387097,
+          "f1-score": 0.4351802725900774,
+          "support": 124.0
+        }
+      }
+    }
+  },
+  "top_features_per_class": {
+    "negative": [
+      {
+        "term": "tidak",
+        "weight": 1.7992
+      },
+      {
+        "term": "isu",
+        "weight": 1.744
+      },
+      {
+        "term": "makin",
+        "weight": 1.6045
+      },
+      {
+        "term": "korupsi",
+        "weight": 1.4777
+      },
+      {
+        "term": "tanpa",
+        "weight": 1.1955
+      },
+      {
+        "term": "masalah",
+        "weight": 1.1946
+      },
+      {
+        "term": "pemerintahan",
+        "weight": 1.1274
+      },
+      {
+        "term": "koruptor",
+        "weight": 1.0867
+      },
+      {
+        "term": "kritik",
+        "weight": 1.0531
+      },
+      {
+        "term": "mati",
+        "weight": 1.0447
+      },
+      {
+        "term": "lawan",
+        "weight": 0.9937
+      },
+      {
+        "term": "gagal",
+        "weight": 0.9126
+      },
+      {
+        "term": "buruk",
+        "weight": 0.9025
+      },
+      {
+        "term": "tolol",
+        "weight": 0.8795
+      },
+      {
+        "term": "terlalu",
+        "weight": 0.875
+      }
+    ],
+    "neutral": [
+      {
+        "term": "hilirisasi",
+        "weight": 1.022
+      },
+      {
+        "term": "presiden indonesia",
+        "weight": 0.8096
+      },
+      {
+        "term": "solusi",
+        "weight": 0.7328
+      },
+      {
+        "term": "100",
+        "weight": 0.7119
+      },
+      {
+        "term": "presiden",
+        "weight": 0.6845
+      },
+      {
+        "term": "hadapi tarif",
+        "weight": 0.6436
+      },
+      {
+        "term": "hari",
+        "weight": 0.6297
+      },
+      {
+        "term": "100 hari",
+        "weight": 0.6292
+      },
+      {
+        "term": "prabowo",
+        "weight": 0.5402
+      },
+      {
+        "term": "bekasi",
+        "weight": 0.5218
+      },
+      {
+        "term": "pencapaian",
+        "weight": 0.5182
+      },
+      {
+        "term": "ekonomi",
+        "weight": 0.5155
+      },
+      {
+        "term": "puas",
+        "weight": 0.5086
+      },
+      {
+        "term": "hari kabinet",
+        "weight": 0.4924
+      },
+      {
+        "term": "puas dengan",
+        "weight": 0.4774
+      }
+    ],
+    "positive": [
+      {
+        "term": "bantuan",
+        "weight": 2.5685
+      },
+      {
+        "term": "janji",
+        "weight": 2.0547
+      },
+      {
+        "term": "banyak",
+        "weight": 1.6857
+      },
+      {
+        "term": "gratis",
+        "weight": 1.578
+      },
+      {
+        "term": "siap",
+        "weight": 1.4038
+      },
+      {
+        "term": "untuk",
+        "weight": 1.3275
+      },
+      {
+        "term": "kampanye",
+        "weight": 1.3131
+      },
+      {
+        "term": "aman",
+        "weight": 1.2128
+      },
+      {
+        "term": "baik",
+        "weight": 1.0883
+      },
+      {
+        "term": "program",
+        "weight": 1.0654
+      },
+      {
+        "term": "maju",
+        "weight": 0.985
+      },
+      {
+        "term": "tetap",
+        "weight": 0.967
+      },
+      {
+        "term": "janji kampanye",
+        "weight": 0.9636
+      },
+      {
+        "term": "mendukung",
+        "weight": 0.9627
+      },
+      {
+        "term": "dan",
+        "weight": 0.9284
+      }
+    ]
+  },
+  "gold_high_confidence_errors": [
+    {
+      "sample_id": "T0192",
+      "clean_text": "presiden prabowo bawa strategi ekonomi baru memperluas mitra hilirisasi sda penguatan konsumsi domestik hadapi tarif as",
+      "human_label": "positive",
+      "pseudo_label": "neutral",
+      "pred_label": "neutral",
+      "pred_confidence": 0.7707
+    },
+    {
+      "sample_id": "T0112",
+      "clean_text": "ibu2 ini pantas skali dapat bantuan untuk dia dan anak2nya plus pendidikan gratis untuk anak-anak nya",
+      "human_label": "neutral",
+      "pseudo_label": "positive",
+      "pred_label": "positive",
+      "pred_confidence": 0.7419
+    },
+    {
+      "sample_id": "T0017",
+      "clean_text": "100 hari kabinet merah-putih menko ahy infrastruktur kunci ketahanan pangan dan kesejahteraan rakyat kemenko infrastruktur kemenko infra menko ahy infrastruktur untuk semua memperkuat infrastruk",
+      "human_label": "neutral",
+      "pseudo_label": "positive",
+      "pred_label": "positive",
+      "pred_confidence": 0.7075
+    },
+    {
+      "sample_id": "T0134",
+      "clean_text": "presiden prabowo lakukan gebrakan ekonomi mitra dagang lebih banyak hilirisasi sda konsumsi lokal diperkuat hadapi tarif",
+      "human_label": "positive",
+      "pseudo_label": "neutral",
+      "pred_label": "neutral",
+      "pred_confidence": 0.6971
+    },
+    {
+      "sample_id": "T0152",
+      "clean_text": "strategi ekonomi prabowo perluas jaringan dagang hilirisasi sda dioptimalkan dan konsumsi lokal diperkuat",
+      "human_label": "positive",
+      "pseudo_label": "neutral",
+      "pred_label": "neutral",
+      "pred_confidence": 0.6672
+    },
+    {
+      "sample_id": "T0182",
+      "clean_text": "gebrakan prabowo pada ekonomi mitra dagang dan hilirisasi sda diberdayakan konsumsi domestik dijadikan kunci hadapi hambatan tarif as",
+      "human_label": "positive",
+      "pseudo_label": "negative",
+      "pred_label": "neutral",
+      "pred_confidence": 0.6511
+    },
+    {
+      "sample_id": "T0118",
+      "clean_text": "pemerintah punya tanggung jawab melindungi mengayomi masyarakat sesuai sumpah dan uud yang berlaku pemerintah dalam hal ini presiden dipilih langsung oleh rakyat maka dari itu rakyat berhak menuntut janji kampanye presiden untuk memenuhi janjinya berjuang demi rakyat",
+      "human_label": "neutral",
+      "pseudo_label": "positive",
+      "pred_label": "positive",
+      "pred_confidence": 0.6418
+    },
+    {
+      "sample_id": "T0156",
+      "clean_text": "presiden prabowo mantapkan gebrakan ekonomi lewat mitra dagang diperlebar hilirisasi sda dan peningkatan konsumsi domestik demi menghadang tarif impor as",
+      "human_label": "positive",
+      "pseudo_label": "positive",
+      "pred_label": "neutral",
+      "pred_confidence": 0.635
+    },
+    {
+      "sample_id": "T0216",
+      "clean_text": "waspada dengan dolar yang bisa di mainkan pihak asing jangan sampai dolar naik terus dan tidak terkendali apalagi jika dibantu hoak aksi demo dan framing jahat para media yang di beri bantuan dana pihak asing yang tidak suka dengan pemerintahan presiden prabowo",
+      "human_label": "positive",
+      "pseudo_label": "negative",
+      "pred_label": "negative",
+      "pred_confidence": 0.6227
+    },
+    {
+      "sample_id": "T0184",
+      "clean_text": "prabowo siap menggebrak ekonomi dengan mitra dagang luas hilirisasi sumber daya konsumsi domestik hadapi tarif as",
+      "human_label": "positive",
+      "pseudo_label": "positive",
+      "pred_label": "neutral",
+      "pred_confidence": 0.6226
+    },
+    {
+      "sample_id": "T0204",
+      "clean_text": "bendungan karya kita memasuki 100 hari kerja presiden prabowo dan kementerian bumn waskita karya terus berkontribusi dalam pembangunan infrastruktur indonesia seperti salah satunya adalah dengan membangun bendungan-bendungan besar di indonesia",
+      "human_label": "neutral",
+      "pseudo_label": "positive",
+      "pred_label": "positive",
+      "pred_confidence": 0.6224
+    },
+    {
+      "sample_id": "T0027",
+      "clean_text": "repost halo sahabat frekuensi selama perjalanan 100 hari masa kerja pemerintahan presiden prabowo subianto dan wakil presiden gibran rakabuming raka kementerian komdigi berkomitmen untuk terus mendukung percepatan transformasi digital indonesia 1 kemkomdigi",
+      "human_label": "neutral",
+      "pseudo_label": "positive",
+      "pred_label": "positive",
+      "pred_confidence": 0.5997
+    },
+    {
+      "sample_id": "T0059",
+      "clean_text": "strategi ekonomi prabowo meningkatkan mitra dagang memaksimalkan sda dan mengandalkan konsumsi domestik untuk menghalau tarif impor as",
+      "human_label": "positive",
+      "pseudo_label": "neutral",
+      "pred_label": "neutral",
+      "pred_confidence": 0.5862
+    },
+    {
+      "sample_id": "T0218",
+      "clean_text": "janji kampanye memang harus dipenuhi ? jokowi sudah membuktikan tidak harus dan tetap mulus jadi presiden selama 10 tahun",
+      "human_label": "negative",
+      "pseudo_label": "positive",
+      "pred_label": "positive",
+      "pred_confidence": 0.5625
+    },
+    {
+      "sample_id": "T0081",
+      "clean_text": "ada-ada ajah presiden indonesia ini",
+      "human_label": "negative",
+      "pseudo_label": "neutral",
+      "pred_label": "neutral",
+      "pred_confidence": 0.5504
+    }
+  ],
+  "artifacts": {
+    "model_path": "models/baseline_tfidf_logreg.joblib",
+    "figure_path": "reports/figures/baseline_confusion_matrix.png"
+  }
+}

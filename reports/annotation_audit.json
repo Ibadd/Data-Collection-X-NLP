@@ -1,0 +1,177 @@
+{
+  "status": "completed",
+  "total_samples": 300,
+  "annotated_rows": 133,
+  "off_topic_rows": 9,
+  "evaluated_relevant_rows": 124,
+  "exact_agreement_rate": 0.4032,
+  "cohen_kappa": 0.1055,
+  "labels_order": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "confusion_matrix_human_rows_vs_pseudo_cols": [
+    [
+      22,
+      23,
+      11
+    ],
+    [
+      10,
+      12,
+      12
+    ],
+    [
+      9,
+      9,
+      16
+    ]
+  ],
+  "human_label_distribution": {
+    "negative": 56,
+    "positive": 34,
+    "neutral": 34
+  },
+  "pseudo_vs_human_report": {
+    "negative": {
+      "precision": 0.5365853658536586,
+      "recall": 0.39285714285714285,
+      "f1-score": 0.4536082474226804,
+      "support": 56.0
+    },
+    "neutral": {
+      "precision": 0.2727272727272727,
+      "recall": 0.35294117647058826,
+      "f1-score": 0.3076923076923077,
+      "support": 34.0
+    },
+    "positive": {
+      "precision": 0.41025641025641024,
+      "recall": 0.47058823529411764,
+      "f1-score": 0.4383561643835616,
+      "support": 34.0
+    },
+    "accuracy": 0.4032258064516129,
+    "macro avg": {
+      "precision": 0.40652301627911386,
+      "recall": 0.40546218487394964,
+      "f1-score": 0.39988557316618323,
+      "support": 124.0
+    },
+    "weighted avg": {
+      "precision": 0.42959859442943626,
+      "recall": 0.4032258064516129,
+      "f1-score": 0.40941701537298114,
+      "support": 124.0
+    }
+  },
+  "sample_disagreements": [
+    {
+      "sample_id": "T0001",
+      "clean_text": "negeri ini lebih butuh pendidikkan gratis dari pada makan siang tidak bergizi itu yang membuat banyak orang tua harus di phk harga kebutuhan pokok melonjak dan umkm banyak yang bangkrut karena pajak yang ugal-ugalan sementara di istana bapak sibuk atur kursi",
+      "human_label": "negative",
+      "pseudo_label": "positive",
+      "notes": ""
+    },
+    {
+      "sample_id": "T0008",
+      "clean_text": "elu yang dibayar buat cari solusi tot",
+      "human_label": "negative",
+      "pseudo_label": "neutral",
+      "notes": ""
+    },
+    {
+      "sample_id": "T0010",
+      "clean_text": "hobbi pidato kerja kagak kabinet gemoy saja tidak bisa diatur tupoksi dan ip 100 hari rakyat sudah taroh harapan besar cuma kecewa doang didapat",
+      "human_label": "negative",
+      "pseudo_label": "neutral",
+      "notes": ""
+    },
+    {
+      "sample_id": "T0011",
+      "clean_text": "pengamat kebijakan publik dari anzori tawakal menyatakan apa yang telah dilakukan presiden prabowo subianto 100 hari pertama memimpin konsisten dengan apa yang telah disampaikan pada pidato kenegaraan pertama pada oktober 2024 lalu",
+      "human_label": "neutral",
+      "pseudo_label": "positive",
+      "notes": ""
+    },
+    {
+      "sample_id": "T0016",
+      "clean_text": "gizi mempengaruhi kecerdasan otak itu di 1000 hari pertama kehidupan ya bang jadi harusnya target mbg itu ya ke ibu hamil dan anak balita kamu mah kalau mau ngasih makan bergizi orng yang otaknya sudah bodoh juga ya tidak akan bikin dia cerdas yang bisa memperbaiki itu ya pendidikan kocak",
+      "human_label": "negative",
+      "pseudo_label": "positive",
+      "notes": ""
+    },
+    {
+      "sample_id": "T0017",
+      "clean_text": "100 hari kabinet merah-putih menko ahy infrastruktur kunci ketahanan pangan dan kesejahteraan rakyat kemenko infrastruktur kemenko infra menko ahy infrastruktur untuk semua memperkuat infrastruk",
+      "human_label": "neutral",
+      "pseudo_label": "positive",
+      "notes": ""
+    },
+    {
+      "sample_id": "T0019",
+      "clean_text": "kamu paham tidak kalau evakuasi warga gazza merupakan cerminan pemerintahan prabowo tidak punya program jelas sebagaina besar pengurus nu dan muhammadiyah tidak sepakat karena ada beban ekonomi dan dampak sosial kalau boleh tahu argumen kamu mendukung apa ?",
+      "human_label": "negative",
+      "pseudo_label": "neutral",
+      "notes": ""
+    },
+    {
+      "sample_id": "T0022",
+      "clean_text": "pemerintah celeng",
+      "human_label": "negative",
+      "pseudo_label": "neutral",
+      "notes": ""
+    },
+    {
+      "sample_id": "T0023",
+      "clean_text": "aparat aparat aparat dan 02 menang juga salah satunya atas bantuan aparat lalu yang disikat prabowo aparat yang mana ? 🤣 🤣 🤣 yang pasti itu aparat yang sudah bercokol sejak 2 periode pemerintahan mulyonoh 🤣 🤣 🤣",
+      "human_label": "negative",
+      "pseudo_label": "positive",
+      "notes": ""
+    },
+    {
+      "sample_id": "T0030",
+      "clean_text": "mana si janji kamu manaa",
+      "human_label": "negative",
+      "pseudo_label": "positive",
+      "notes": ""
+    },
+    {
+      "sample_id": "T0031",
+      "clean_text": "prabowo hadir bawa solusi buat bencana banjir lewat 3 juta rumahnya",
+      "human_label": "positive",
+      "pseudo_label": "negative",
+      "notes": ""
+    },
+    {
+      "sample_id": "T0032",
+      "clean_text": "baru 100 lebih hari sudah didemo 🤣 🤣 🤣 🤣 🤣 🤣 itu tandanya presiden tidak bisa kerja bisanya cuma pidato di mimbar indonesia gelap",
+      "human_label": "negative",
+      "pseudo_label": "neutral",
+      "notes": ""
+    },
+    {
+      "sample_id": "T0033",
+      "clean_text": "mas menurutmu di pemerintahan presiden siapa kondisi indonesia keadaannya sangat buruk ?",
+      "human_label": "neutral",
+      "pseudo_label": "negative",
+      "notes": ""
+    },
+    {
+      "sample_id": "T0036",
+      "clean_text": "kalian harusnya bisa lebih dari ini 🤭 kamu harusnya ngomong sama pemerintah nih saya bantu colek ya",
+      "human_label": "negative",
+      "pseudo_label": "neutral",
+      "notes": ""
+    },
+    {
+      "sample_id": "T0146",
+      "clean_text": "sambil badan kita siapkan kemampuan kita",
+      "human_label": "neutral",
+      "pseudo_label": "positive",
+      "notes": ""
+    }
+  ],
+  "gold_output_file": "data/processed/test_gold.parquet"
+}
