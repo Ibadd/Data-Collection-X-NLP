@@ -4,7 +4,7 @@ Membangun pipeline NLP yang dapat direproduksi: pengumpulan teks publik X berbah
 
 > **Status:** Tahap 1 sampai 7 + Iterasi *Data-Centric AI* (**Full Gemini 4 Neon Relabeling**, Retraining TF-IDF & BiLSTM, serta **Fine-Tuning IndoBERTweet**) selesai. Fine-tuning `indolem/indobertweet-base-uncased` pada data bersih mendorong Macro-F1 pada `test_gold` manusia hingga **0,7225** (Accuracy **71,77%**, naik +32,3 poin dari *pseudo-label* IndoBERT awal). Laporan lengkap tersedia di [`docs/EVALUATION_REPORT.md`](docs/EVALUATION_REPORT.md).
 
-> **Dashboard Interaktif (Vercel):** [Lihat Cerita Data Interaktif](https://data-collection-x-nlp-docs.vercel.app/)
+> **Dashboard Interaktif (Vercel):** [Lihat Cerita Data Interaktif](https://x-sentiment-id.vercel.app/)
 
 ## Ringkasan Hasil & Visualisasi
 
