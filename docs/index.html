@@ -1,0 +1,1938 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suara Netizen X soal Pemerintahan RI — Cerita Data Interaktif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Corbel Light-Mode Design Tokens */
+      --cb-bg: #e6ecef;
+      --cb-mesh-a: #bcd9f2;
+      --cb-mesh-b: #bfe6d6;
+      --cb-mesh-c: #f6cfc7;
+      --cb-glass: rgba(255, 255, 255, 0.58);
+      --cb-glass-2: rgba(255, 255, 255, 0.72);
+      --cb-glass-3: rgba(255, 255, 255, 0.92);
+      --cb-rim: rgba(255, 255, 255, 0.84);
+      --cb-float: #fbfcfd;
+      --cb-well: rgba(20, 32, 42, 0.065);
+      --cb-line: rgba(20, 32, 42, 0.09);
+      --cb-line-2: rgba(20, 32, 42, 0.16);
+
+      --cb-text: #14202a;
+      --cb-muted: #4c5a65;
+      --cb-faint: #5f6d78;
+      --cb-primary: #2a6f9a;
+      --cb-primary-ink: #1d5578;
+      --cb-primary-soft: #d6e8f5;
+      --cb-pill: #14202a;
+      --cb-on-pill: #f3f7f8;
+      --cb-ocean: #1f4d6a;
+
+      /* Corbel Pastel Tiles */
+      --cb-sky: #b9dbf5;
+      --cb-mint: #b8e8d5;
+      --cb-coral: #f8c6b9;
+      --cb-lemon: #f4e6a4;
+
+      /* Sentiment Semantics (High-Contrast Light Mode) */
+      --neg: #d62849;
+      --neg-deep: #9f1239;
+      --neg-soft: rgba(255, 238, 241, 0.88);
+      --neg-border: rgba(214, 40, 73, 0.22);
+      --neu: #4d6478;
+      --neu-deep: #2b4257;
+      --neu-soft: rgba(236, 243, 248, 0.88);
+      --neu-border: rgba(77, 100, 120, 0.22);
+      --pos: #15805d;
+      --pos-deep: #0b5d42;
+      --pos-soft: rgba(226, 247, 239, 0.88);
+      --pos-border: rgba(21, 128, 93, 0.22);
+
+      /* Shadows & Motion Vocabulary */
+      --cb-shadow: 0 1px 0 rgba(255, 255, 255, 0.72) inset, 0 24px 48px -30px rgba(28, 60, 82, 0.28);
+      --cb-shadow-lift: 0 1px 2px rgba(20, 32, 42, 0.05), 0 16px 32px -18px rgba(28, 60, 82, 0.30);
+      --cb-shadow-pop: 0 24px 56px -18px rgba(20, 40, 56, 0.28), 0 2px 6px rgba(20, 40, 56, 0.07);
+      --radius: 22px;
+      --radius-sm: 14px;
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-back: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; color-scheme: light; }
+
+    body {
+      font-family: "Urbanist", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--cb-bg);
+      color: var(--cb-text);
+      line-height: 1.55;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+      position: relative;
+    }
+
+    ::selection { background: var(--cb-sky); color: var(--cb-text); }
+    :focus-visible { outline: 2px solid var(--cb-text); outline-offset: 2px; border-radius: 8px; }
+
+    /* Corbel Ambient Mesh Background (Light Mode Only) */
+    .cb-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .cb-mesh i {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(68px);
+      opacity: 0.92;
+      will-change: transform;
+    }
+    .cb-mesh i:nth-child(1) {
+      width: 62vmax;
+      height: 62vmax;
+      left: -18vmax;
+      top: -22vmax;
+      background: radial-gradient(closest-side, var(--cb-mesh-a), transparent 72%);
+      animation: cb-drift-a 26s ease-in-out infinite alternate;
+    }
+    .cb-mesh i:nth-child(2) {
+      width: 68vmax;
+      height: 68vmax;
+      right: -22vmax;
+      bottom: -26vmax;
+      background: radial-gradient(closest-side, var(--cb-mesh-b), transparent 72%);
+      animation: cb-drift-b 32s ease-in-out infinite alternate;
+    }
+    .cb-mesh i:nth-child(3) {
+      width: 48vmax;
+      height: 48vmax;
+      right: 8vmax;
+      top: -12vmax;
+      background: radial-gradient(closest-side, var(--cb-mesh-c), transparent 72%);
+      animation: cb-drift-c 22s ease-in-out infinite alternate;
+    }
+    @keyframes cb-drift-a { to { transform: translate3d(7vmax, 5vmax, 0) scale(1.07); } }
+    @keyframes cb-drift-b { to { transform: translate3d(-6vmax, -5vmax, 0) scale(1.09); } }
+    @keyframes cb-drift-c { to { transform: translate3d(-5vmax, 6vmax, 0) scale(0.93); } }
+
+    /* Foreground Layer */
+    .page-shell {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Sticky Top Navigation (Corbel Glass Bar) */
+    .topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 40;
+      max-width: 1140px;
+      margin: 12px auto 0;
+      padding: 0 20px;
+    }
+    .topbar-inner {
+      background: var(--cb-glass-2);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 999px;
+      box-shadow: inset 0 0 0 1px var(--cb-rim), var(--cb-shadow);
+      padding: 8px 10px 8px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      color: var(--cb-text);
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: var(--cb-pill);
+      color: var(--cb-on-pill);
+      display: inline-grid;
+      place-items: center;
+      box-shadow: 0 6px 14px -6px rgba(20, 32, 42, 0.5);
+    }
+    .brand-mark svg { width: 15px; height: 15px; }
+
+    .nav-links {
+      display: flex;
+      gap: 3px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px;
+      background: var(--cb-well);
+      border-radius: 999px;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--cb-muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background-color 0.24s var(--ease-back), color 0.24s var(--ease-back), box-shadow 0.24s var(--ease-back);
+    }
+    .nav-links a:hover {
+      color: var(--cb-text);
+      background: rgba(255, 255, 255, 0.55);
+    }
+    .nav-links a.active {
+      background: var(--cb-pill);
+      color: var(--cb-on-pill);
+      box-shadow: 0 4px 12px -4px rgba(20, 32, 42, 0.45);
+    }
+
+    @media (max-width: 780px) {
+      .topbar { top: 8px; padding: 0 12px; }
+      .topbar-inner { border-radius: 22px; flex-direction: column; align-items: stretch; padding: 10px 12px; gap: 8px; }
+      .nav-links { justify-content: flex-start; }
+    }
+
+    /* Layout */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    section {
+      padding: 52px 0;
+    }
+
+    /* Scroll Reveal Motion (Corbel Land) */
+    [data-reveal] {
+      opacity: 0;
+      transform: translate3d(0, 24px, 0) scale(0.985);
+      transition:
+        opacity 0.8s var(--ease-expo) var(--rev-delay, 0ms),
+        transform 0.85s var(--ease-expo) var(--rev-delay, 0ms);
+    }
+    [data-reveal].is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 44px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--cb-primary-ink);
+      background: var(--cb-glass-3);
+      box-shadow: inset 0 0 0 1px var(--cb-rim), 0 8px 20px -12px rgba(28, 60, 82, 0.25);
+      padding: 7px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .live-dot {
+      position: relative;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--pos);
+      color: var(--pos);
+    }
+    .live-dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1.5px solid currentColor;
+      opacity: 0;
+      animation: cb-ping 2.2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+    }
+    @keyframes cb-ping {
+      0% { transform: scale(0.4); opacity: 0.9; }
+      80%, 100% { transform: scale(1.6); opacity: 0; }
+    }
+
+    h1 {
+      font-size: clamp(32px, 4.4vw, 50px);
+      line-height: 1.07;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      max-width: 840px;
+      margin-bottom: 16px;
+      color: var(--cb-text);
+    }
+    .lead {
+      font-size: clamp(16px, 1.9vw, 18.5px);
+      color: var(--cb-muted);
+      max-width: 740px;
+      margin-bottom: 28px;
+      font-weight: 500;
+    }
+    .lead strong { color: var(--cb-text); font-weight: 700; }
+
+    /* Corbel Pastel KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+    .kpi-tile {
+      position: relative;
+      border-radius: var(--radius);
+      padding: 20px 20px 16px;
+      display: grid;
+      gap: 12px;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5), var(--cb-shadow);
+      transition: transform 0.45s var(--ease-back), box-shadow 0.45s var(--ease-back);
+    }
+    .kpi-tile:hover {
+      transform: translate3d(0, -4px, 0);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), var(--cb-shadow-lift);
+    }
+    .kpi-tile.tone-coral { background: var(--cb-coral); }
+    .kpi-tile.tone-sky { background: var(--cb-sky); }
+    .kpi-tile.tone-mint { background: var(--cb-mint); }
+    .kpi-tile.tone-lemon { background: var(--cb-lemon); }
+
+    .kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .kpi-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: rgba(20, 32, 42, 0.78);
+    }
+    .kpi-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.58);
+      color: var(--cb-text);
+    }
+    .kpi-body {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .kpi-val {
+      font-size: clamp(28px, 2.8vw, 34px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--cb-text);
+    }
+    .kpi-count {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: rgba(20, 32, 42, 0.72);
+      margin-top: 4px;
+    }
+    .kpi-foot {
+      border-top: 1px dashed rgba(20, 32, 42, 0.2);
+      padding-top: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgba(20, 32, 42, 0.78);
+    }
+
+    /* Mini Ring & Equaliser inside KPI Tiles (Corbel signature) */
+    .mini-ring {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+    }
+    .mini-ring svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+    .mini-ring circle.track {
+      fill: none;
+      stroke: rgba(20, 32, 42, 0.12);
+      stroke-width: 5;
+    }
+    .mini-ring circle.arc {
+      fill: none;
+      stroke: var(--cb-text);
+      stroke-width: 5;
+      stroke-linecap: round;
+      stroke-dasharray: 106.8;
+      stroke-dashoffset: 106.8;
+      transition: stroke-dashoffset 1.35s var(--ease-inout) 0.25s;
+    }
+    .mini-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 42px;
+      flex-shrink: 0;
+    }
+    .mini-bars span {
+      width: 7px;
+      height: 100%;
+      border-radius: 4px;
+      background: rgba(20, 32, 42, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+    .mini-bars span i {
+      position: absolute;
+      inset: 0;
+      border-radius: 4px;
+      background: rgba(20, 32, 42, 0.34);
+      transform: translateY(100%);
+      transition: transform 0.9s var(--ease-expo) var(--d, 0.2s);
+    }
+    .mini-bars span:last-child i { background: var(--cb-text); }
+    .is-visible .mini-bars span i { transform: translateY(var(--y, 20%)); }
+
+    .text-neg { color: var(--neg); }
+    .text-neu { color: var(--neu); }
+    .text-pos { color: var(--pos); }
+
+    /* Section Headers */
+    .sec-head {
+      margin-bottom: 24px;
+      max-width: 780px;
+    }
+    .sec-num {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cb-primary-ink);
+      background: var(--cb-primary-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--cb-text);
+    }
+    .sec-desc {
+      color: var(--cb-muted);
+      font-size: 15.5px;
+    }
+
+    /* Corbel Glass Pane */
+    .card {
+      background: var(--cb-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: inset 0 0 0 1px var(--cb-rim), var(--cb-shadow);
+      transition: box-shadow 0.35s var(--ease-back);
+    }
+    .card-elevated {
+      background: var(--cb-glass-2);
+    }
+
+    /* Corbel Sliding Segmented Control */
+    .seg-control {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      background: var(--cb-well);
+      padding: 4px;
+      border-radius: 999px;
+      gap: 2px;
+      flex-wrap: nowrap;
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .seg-control::-webkit-scrollbar { display: none; }
+    .seg-thumb {
+      position: absolute;
+      top: 4px;
+      left: 0;
+      height: calc(100% - 8px);
+      border-radius: 999px;
+      background: var(--cb-glass-3);
+      box-shadow: 0 2px 10px rgba(20, 40, 56, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+      pointer-events: none;
+      transition: transform 0.45s var(--ease-expo), width 0.45s var(--ease-expo);
+      z-index: 0;
+    }
+    .seg-btn {
+      position: relative;
+      z-index: 1;
+      border: none;
+      background: transparent;
+      color: var(--cb-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.24s var(--ease-back);
+    }
+    .seg-btn:hover { color: var(--cb-text); }
+    .seg-btn.active { color: var(--cb-text); }
+    .seg-control.seg-sm .seg-btn { padding: 5px 11px; font-size: 12px; }
+
+    /* Waffle 100-Person Grid */
+    .waffle-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .waffle-layout {
+      display: grid;
+      grid-template-columns: minmax(260px, 370px) 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (max-width: 840px) {
+      .waffle-layout { grid-template-columns: 1fr; }
+    }
+    .waffle-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.56);
+      box-shadow: inset 0 0 0 1px var(--cb-line);
+      border-radius: 18px;
+    }
+    .waffle-cell {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: default;
+      transition:
+        background-color 0.42s var(--ease-expo) var(--w-delay, 0ms),
+        transform 0.38s var(--ease-back) var(--w-delay, 0ms),
+        box-shadow 0.25s ease;
+    }
+    .waffle-cell svg {
+      width: 66%;
+      height: 66%;
+      fill: #ffffff;
+    }
+    .waffle-cell.neg { background: var(--neg); }
+    .waffle-cell.neu { background: var(--neu); }
+    .waffle-cell.pos { background: var(--pos); }
+    .waffle-cell.wave-pop {
+      animation: waffle-pop 0.48s var(--ease-back) var(--w-delay, 0ms);
+    }
+    .waffle-cell:hover {
+      transform: scale(1.16) translateY(-1px);
+      box-shadow: 0 6px 14px -4px rgba(20, 32, 42, 0.35);
+      z-index: 2;
+    }
+    @keyframes waffle-pop {
+      0% { transform: scale(0.72); opacity: 0.55; }
+      60% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .takeaway-box {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--cb-text);
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.65);
+      box-shadow: inset 0 0 0 1px var(--cb-line);
+      transition: opacity 0.25s ease;
+    }
+    .legend-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .legend-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid transparent;
+      transition: transform 0.35s var(--ease-back), box-shadow 0.35s var(--ease-back);
+    }
+    .legend-row:hover {
+      transform: translate3d(3px, 0, 0);
+      box-shadow: var(--cb-shadow-lift);
+    }
+    .legend-row.neg { background: var(--neg-soft); border-color: var(--neg-border); }
+    .legend-row.neu { background: var(--neu-soft); border-color: var(--neu-border); }
+    .legend-row.pos { background: var(--pos-soft); border-color: var(--pos-border); }
+    .legend-left { display: flex; align-items: center; gap: 12px; }
+    .legend-swatch { width: 14px; height: 14px; border-radius: 5px; flex-shrink: 0; }
+    .legend-title { font-weight: 800; font-size: 15px; }
+    .legend-note { font-size: 13px; color: var(--cb-muted); }
+    .legend-big { font-weight: 800; font-size: 22px; text-align: right; line-height: 1.1; }
+    .legend-small { font-size: 12px; color: var(--cb-muted); text-align: right; font-weight: 600; }
+
+    /* Topics Explorer */
+    .topics-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .topics-layout { grid-template-columns: 1fr; }
+    }
+    .topic-row {
+      padding: 15px 17px;
+      border-radius: 18px;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      margin-bottom: 10px;
+      background: var(--cb-glass);
+      backdrop-filter: blur(10px);
+      box-shadow: inset 0 0 0 1px var(--cb-rim);
+      transition:
+        transform 0.35s var(--ease-back),
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.35s var(--ease-back);
+    }
+    .topic-row:hover {
+      background: var(--cb-glass-2);
+      transform: translate3d(4px, 0, 0);
+      box-shadow: var(--cb-shadow-lift);
+    }
+    .topic-row.active {
+      background: var(--cb-glass-3);
+      border-color: var(--cb-pill);
+      box-shadow: var(--cb-shadow-lift);
+      transform: translate3d(4px, 0, 0);
+    }
+    .topic-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+    .topic-name { font-weight: 800; font-size: 15.5px; letter-spacing: -0.01em; }
+    .topic-count {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cb-muted);
+      background: var(--cb-well);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .stack-bar {
+      height: 13px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: var(--cb-well);
+    }
+    .stack-bar > div {
+      height: 100%;
+      transform-origin: left center;
+      transition: width 0.7s var(--ease-expo);
+    }
+    .seg-neg { background: var(--neg); }
+    .seg-neu { background: #8fa3b5; }
+    .seg-pos { background: var(--pos); }
+    .topic-pcts {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 7px;
+    }
+
+    .detail-panel {
+      position: sticky;
+      top: 84px;
+    }
+    .detail-animate {
+      animation: panel-in 0.45s var(--ease-expo);
+    }
+    @keyframes panel-in {
+      from { opacity: 0; transform: translate3d(0, 10px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .mini-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .mini-stat {
+      padding: 11px 8px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+    }
+    .mini-stat.neg { background: var(--neg-soft); border-color: var(--neg-border); }
+    .mini-stat.neu { background: var(--neu-soft); border-color: var(--neu-border); }
+    .mini-stat.pos { background: var(--pos-soft); border-color: var(--pos-border); }
+    .quote-card {
+      border-left: 4px solid var(--neu);
+      border-radius: 14px;
+      padding: 13px 15px;
+      font-size: 13.8px;
+      margin-bottom: 10px;
+      line-height: 1.5;
+      animation: quote-in 0.42s var(--ease-expo) backwards;
+      animation-delay: var(--q-delay, 0ms);
+    }
+    @keyframes quote-in {
+      from { opacity: 0; transform: translate3d(0, 8px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .quote-card.neg { border-left-color: var(--neg); background: var(--neg-soft); }
+    .quote-card.neu { border-left-color: var(--neu); background: var(--neu-soft); }
+    .quote-card.pos { border-left-color: var(--pos); background: var(--pos-soft); }
+    .quote-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 5px;
+    }
+
+    /* Sankey SVG */
+    .sankey-wrap {
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .sankey-svg {
+      width: 100%;
+      min-width: 620px;
+      height: auto;
+      display: block;
+    }
+    .flow-path {
+      fill: none;
+      opacity: 0.32;
+      transition: opacity 0.28s var(--ease-back), filter 0.28s ease;
+      cursor: pointer;
+    }
+    .sankey-svg.has-hover .flow-path { opacity: 0.12; }
+    .sankey-svg .flow-path.highlight { opacity: 0.62; }
+    .sankey-svg.has-hover .flow-path.is-hovered,
+    .sankey-svg .flow-path:hover {
+      opacity: 0.9;
+      filter: drop-shadow(0 4px 10px rgba(20, 32, 42, 0.16));
+    }
+    .sankey-tooltip {
+      margin-top: 14px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      background: var(--cb-pill);
+      color: var(--cb-on-pill);
+      font-size: 14px;
+      font-weight: 600;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      box-shadow: var(--cb-shadow-pop);
+      transition: transform 0.25s var(--ease-back);
+    }
+    .sankey-tooltip strong { color: var(--cb-sky); }
+
+    /* Sarcasm Cards */
+    .sarcasm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .sarcasm-card {
+      background: var(--cb-glass-2);
+      backdrop-filter: blur(12px);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: inset 0 0 0 1px var(--cb-rim), var(--cb-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.4s var(--ease-back), box-shadow 0.4s var(--ease-back);
+    }
+    .sarcasm-card:hover {
+      transform: translate3d(0, -4px, 0);
+      box-shadow: inset 0 0 0 1px #fff, var(--cb-shadow-lift);
+    }
+    .badge-pair {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge { padding: 4px 10px; border-radius: 999px; }
+    .badge-old { background: var(--pos-soft); color: var(--pos-deep); text-decoration: line-through; }
+    .badge-true { background: var(--neg-soft); color: var(--neg-deep); }
+
+    /* Language & Emoji 3-Column */
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .lang-card {
+      background: var(--cb-glass);
+      backdrop-filter: blur(14px);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: inset 0 0 0 1px var(--cb-rim), var(--cb-shadow);
+      transition: transform 0.4s var(--ease-back), box-shadow 0.4s var(--ease-back);
+    }
+    .lang-card:hover {
+      transform: translate3d(0, -3px, 0);
+      box-shadow: inset 0 0 0 1px #fff, var(--cb-shadow-lift);
+    }
+    .lang-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px dashed var(--cb-line-2);
+    }
+    .phrase-chip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.66);
+      box-shadow: inset 0 0 0 1px var(--cb-line);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      transition: transform 0.25s var(--ease-back), background-color 0.2s ease;
+    }
+    .phrase-chip:hover {
+      transform: translate3d(3px, 0, 0);
+      background: var(--cb-glass-3);
+    }
+    .phrase-cnt { font-size: 12px; color: var(--cb-muted); font-weight: 700; }
+    .emoji-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .emoji-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.64);
+      box-shadow: inset 0 0 0 1px var(--cb-line);
+      font-size: 12px;
+      transition: transform 0.25s var(--ease-back);
+    }
+    .emoji-item:hover { transform: scale(1.03); }
+    .emoji-char { font-size: 20px; line-height: 1; }
+
+    /* Word Length Bar Comparison */
+    .word-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .word-box {
+      background: rgba(255, 255, 255, 0.65);
+      box-shadow: inset 0 0 0 1px var(--cb-line);
+      padding: 16px;
+      border-radius: 16px;
+    }
+    .bucket-row { margin-bottom: 10px; }
+    .bucket-row:last-child { margin-bottom: 0; }
+    .bucket-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .bucket-track {
+      height: 10px;
+      background: var(--cb-well);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bucket-fill {
+      height: 100%;
+      border-radius: 999px;
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.95s var(--ease-expo) var(--b-delay, 0ms);
+    }
+    .is-visible .bucket-fill { transform: scaleX(1); }
+
+    /* Methodology Steps & Dataset Source Attribution */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 20px 0 24px;
+    }
+    .step-card {
+      background: var(--cb-glass-2);
+      backdrop-filter: blur(12px);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: inset 0 0 0 1px var(--cb-rim), var(--cb-shadow);
+      transition: transform 0.38s var(--ease-back), box-shadow 0.38s var(--ease-back);
+    }
+    .step-card:hover {
+      transform: translate3d(0, -3px, 0);
+      box-shadow: inset 0 0 0 1px #fff, var(--cb-shadow-lift);
+    }
+    .step-badge {
+      display: inline-flex;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: var(--cb-pill);
+      color: var(--cb-on-pill);
+      font-weight: 800;
+      font-size: 13px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 11px;
+    }
+
+    /* Dataset Attribution Card (Corbel Feature Card) */
+    .source-card {
+      background: var(--cb-glass-3);
+      backdrop-filter: blur(16px);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: inset 0 0 0 1px var(--cb-rim), var(--cb-shadow);
+      display: grid;
+      gap: 18px;
+    }
+    .source-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed var(--cb-line-2);
+    }
+    .source-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cb-primary-ink);
+      background: var(--cb-primary-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .source-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--cb-text);
+    }
+    .source-code {
+      display: inline-block;
+      margin-top: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--cb-primary-ink);
+      background: var(--cb-well);
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+    .source-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      background: var(--cb-pill);
+      color: var(--cb-on-pill);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: transform 0.3s var(--ease-back), background-color 0.25s ease, box-shadow 0.3s ease;
+    }
+    .source-cta:hover {
+      background: var(--cb-ocean);
+      transform: translate3d(0, -2px, 0);
+      box-shadow: 0 12px 24px -10px rgba(20, 32, 42, 0.45);
+    }
+    .source-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .source-meta-item {
+      background: rgba(230, 236, 239, 0.48);
+      border-radius: 14px;
+      padding: 13px 15px;
+      box-shadow: inset 0 0 0 1px var(--cb-line);
+    }
+    .source-meta-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cb-faint);
+      margin-bottom: 4px;
+    }
+    .source-meta-val {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--cb-text);
+    }
+    .source-meta-val a {
+      color: var(--cb-primary-ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      word-break: break-all;
+    }
+
+    /* Disclaimer */
+    .disclaimer {
+      background: rgba(244, 230, 164, 0.56);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(133, 88, 10, 0.24);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      font-size: 14px;
+      color: #543808;
+    }
+
+    footer {
+      padding: 24px 20px 52px;
+      text-align: center;
+      color: var(--cb-muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    footer a {
+      color: var(--cb-text);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    footer a:hover { color: var(--cb-primary-ink); }
+
+    /* Accessibility: Respect Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .cb-mesh i, .live-dot::after, .waffle-cell.wave-pop, .detail-animate, .quote-card {
+        animation: none !important;
+      }
+      [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .bucket-fill { transform: scaleX(1) !important; transition: none !important; }
+      .mini-bars span i { transform: translateY(var(--y, 20%)) !important; transition: none !important; }
+      .seg-thumb, .kpi-tile, .topic-row, .sarcasm-card, .lang-card, .step-card { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Light-Mode Mesh -->
+  <div class="cb-mesh" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#gambaran" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4.5 3.5h15v4.2h-4.6v4.4h-4.4v4.4H6.6v4H4.5z" fill="currentColor" />
+            </svg>
+          </span>
+          <span>Cerita Data X Indonesia</span>
+        </a>
+        <nav class="nav-links" id="top-nav" aria-label="Navigasi bagian">
+          <a href="#gambaran" class="active">Gambaran Besar</a>
+          <a href="#isu">Peta Isu</a>
+          <a href="#sarkasme">Jebakan Sarkasme</a>
+          <a href="#bahasa">Bahasa &amp; Emoji</a>
+          <a href="#metode">Cara Kerja &amp; Sumber</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- HERO -->
+      <section class="hero" id="gambaran">
+        <div data-reveal style="--rev-delay: 0ms;">
+          <div class="eyebrow">
+            <span class="live-dot" aria-hidden="true"></span>
+            Eksplorasi Interaktif • 9.133 Tweet Relevan
+          </div>
+          <h1>Bagaimana Suara Netizen X soal Pemerintahan RI?</h1>
+          <p class="lead">
+            Banyak analisis media sosial salah baca karena menganggap sindiran halus sebagai pujian.
+            Kami memeriksa ulang <strong>9.465 tweet</strong> berbahasa Indonesia, menyaring yang melenceng topik,
+            dan memetakan suara nyatanya agar mudah dibaca siapa saja.
+          </p>
+        </div>
+
+        <div class="kpi-grid" id="hero-kpis"></div>
+
+        <!-- WAFFLE CHART -->
+        <div class="card card-elevated" style="margin-top: 24px;" data-reveal>
+          <div class="waffle-header">
+            <div>
+              <h3 style="font-size:20px; font-weight:800; letter-spacing:-0.02em;">Kalau 100 Orang di X Dikumpulkan dalam Satu Ruangan…</h3>
+              <p style="font-size:14px; color:var(--cb-muted);">Klik tombol di kanan untuk membandingkan hasil bersih vs bacaan AI lama sebelum diperbaiki.</p>
+            </div>
+            <div class="seg-control" id="seg-waffle" role="tablist" aria-label="Pilih mode perbandingan waffle">
+              <span class="seg-thumb" aria-hidden="true"></span>
+              <button class="seg-btn active" role="tab" aria-selected="true" id="btn-waffle-clean" onclick="setWaffleMode('clean')">Hasil Bersih (Terkalibrasi)</button>
+              <button class="seg-btn" role="tab" aria-selected="false" id="btn-waffle-old" onclick="setWaffleMode('old_ai')">AI Lama (Sebelum Dicek)</button>
+            </div>
+          </div>
+
+          <div class="waffle-layout">
+            <div class="waffle-grid" id="waffle-grid" aria-label="Diagram 100 ikon sentimen"></div>
+            <div>
+              <div id="waffle-takeaway" class="takeaway-box"></div>
+              <div class="legend-list" id="waffle-legend"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: TOPICS -->
+      <section id="isu">
+        <div class="sec-head" data-reveal>
+          <div class="sec-num">Bagian 02 • Peta Isu</div>
+          <h2>Soal Apa Mereka Mengkritik, dan Soal Apa Mereka Memuji?</h2>
+          <p class="sec-desc">
+            Klik salah satu topik di kiri untuk melihat rincian suaranya beserta contoh kutipan nyata netizen (nama akun disamarkan).
+            Satu tweet bisa menyinggung lebih dari satu isu.
+          </p>
+        </div>
+
+        <div style="margin-bottom: 18px;" data-reveal>
+          <div class="seg-control" id="seg-sort" role="group" aria-label="Urutkan topik">
+            <span class="seg-thumb" aria-hidden="true"></span>
+            <button class="seg-btn active" id="sort-total" onclick="sortTopics('total')">Paling Ramai Dibahas</button>
+            <button class="seg-btn" id="sort-neg" onclick="sortTopics('neg_pct')">Paling Banyak Dikritik</button>
+            <button class="seg-btn" id="sort-pos" onclick="sortTopics('pos_pct')">Paling Banyak Dipuji</button>
+          </div>
+        </div>
+
+        <div class="topics-layout">
+          <div id="topics-list" data-reveal></div>
+          <div class="card card-elevated detail-panel" id="topic-detail" data-reveal style="--rev-delay: 80ms;"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: SARCASM & SANKEY -->
+      <section id="sarkasme">
+        <div class="sec-head" data-reveal>
+          <div class="sec-num">Bagian 03 • Di Balik Layar</div>
+          <h2>Kenapa AI Lama Mengira Suara Publik "Imbang 33% Semua"?</h2>
+          <p class="sec-desc">
+            Grafik aliran di bawah menunjukkan perpindahan label dari AI lama (kiri) ke hasil pemeriksaan ulang yang dikalibrasi manusia (kanan).
+            Arahkan kursor ke garis aliran untuk melihat angkanya.
+          </p>
+        </div>
+
+        <div class="card card-elevated" data-reveal>
+          <div class="sankey-wrap">
+            <svg id="sankey-svg" class="sankey-svg" viewBox="0 0 760 320" role="img" aria-label="Diagram aliran perubahan label dari AI lama ke hasil bersih"></svg>
+          </div>
+          <div class="sankey-tooltip" id="sankey-tooltip">
+            Arahkan kursor ke salah satu jalur aliran di atas. Temuan terbesar: <strong style="margin:0 4px;">1.124 tweet</strong> yang dikira "Positif" oleh AI lama ternyata adalah kritik atau sarkasme.
+          </div>
+        </div>
+
+        <div data-reveal style="margin-top: 28px;">
+          <h3 style="font-size:19px; font-weight:800; letter-spacing:-0.015em;">4 Contoh Nyata "Jebakan Sarkasme" yang Menipu AI Lama</h3>
+          <p style="font-size:14.5px; color:var(--cb-muted); margin-top:4px;">
+            Keempat tweet di bawah ini berasal dari sampel verifikasi manusia: AI lama melabelinya <strong>Positif</strong>, padahal manusia dan pemeriksaan ulang membacanya <strong>Negatif</strong>.
+          </p>
+        </div>
+        <div class="sarcasm-grid" id="sarcasm-grid"></div>
+      </section>
+
+      <!-- SECTION 4: LANGUAGE, EMOJI & WORD LENGTH -->
+      <section id="bahasa">
+        <div class="sec-head" data-reveal>
+          <div class="sec-num">Bagian 04 • Gaya Bicara Netizen</div>
+          <h2>Frasa Khas, Emoji Favorit, dan Panjang Curhatan</h2>
+          <p class="sec-desc">
+            Tiap kubu punya kosakata, emoji, dan panjang tulisan yang berbeda jauh.
+            Perhatikan bagaimana emoji tertawa (🤣😂) justru paling sering muncul di kubu Negatif sebagai sindiran.
+          </p>
+        </div>
+
+        <div class="lang-grid" id="lang-grid"></div>
+
+        <div class="card card-elevated" style="margin-top: 22px;" data-reveal>
+          <h3 style="font-size:20px; font-weight:800; letter-spacing:-0.02em; margin-bottom:6px;">Fakta Unik: Yang Kesal Curhat Panjang, Yang Memuji Singkat Padat</h3>
+          <p style="font-size:14.5px; color:var(--cb-muted);">
+            Rata-rata tengah (median) tweet Negatif mencapai <strong>28 kata</strong>, sekitar <strong>65% lebih panjang</strong> daripada tweet Positif yang hanya <strong>17 kata</strong>.
+          </p>
+          <div class="word-grid" id="word-grid"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: METHODOLOGY, SOURCE & TRANSPARENCY -->
+      <section id="metode">
+        <div class="sec-head" data-reveal>
+          <div class="sec-num">Bagian 05 • Cara Kerja &amp; Sumber Data</div>
+          <h2>Bagaimana Data Ini Diolah &amp; Dari Mana Asalnya?</h2>
+          <p class="sec-desc">
+            Transparansi proses pembersihan data, kalibrasi label, serta atribusi penuh ke dataset publik yang digunakan dalam analisis ini.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card" data-reveal style="--rev-delay: 0ms;">
+            <div class="step-badge">1</div>
+            <h4 style="font-size:15.5px; font-weight:800; margin-bottom:6px;">Bersihkan Data</h4>
+            <p style="font-size:13.5px; color:var(--cb-muted);">Menghapus duplikat, tautan spam, dan menyaring 332 tweet (3,5%) yang melenceng topik dari 9.465 tweet awal.</p>
+          </div>
+          <div class="step-card" data-reveal style="--rev-delay: 60ms;">
+            <div class="step-badge">2</div>
+            <h4 style="font-size:15.5px; font-weight:800; margin-bottom:6px;">Uji Ulang dengan Manusia</h4>
+            <p style="font-size:13.5px; color:var(--cb-muted);">124 tweet sulit dicek manual sebagai "kunci jawaban" (<em>gold standard</em>) untuk menguji kejujuran sistem.</p>
+          </div>
+          <div class="step-card" data-reveal style="--rev-delay: 120ms;">
+            <div class="step-badge">3</div>
+            <h4 style="font-size:15.5px; font-weight:800; margin-bottom:6px;">Kalibrasi Ulang Penuh</h4>
+            <p style="font-size:13.5px; color:var(--cb-muted);">Kecocokan label dengan manusia melonjak dari <strong>40,3%</strong> menjadi <strong>82,3%</strong> dengan <strong>0 kesalahan terbalik</strong> antara positif dan negatif.</p>
+          </div>
+          <div class="step-card" data-reveal style="--rev-delay: 180ms;">
+            <div class="step-badge">4</div>
+            <h4 style="font-size:15.5px; font-weight:800; margin-bottom:6px;">Privasi Terjaga</h4>
+            <p style="font-size:13.5px; color:var(--cb-muted);">Halaman ini hanya memuat angka agregat dan sedikit kutipan pendek yang sudah disamarkan akunnya.</p>
+          </div>
+        </div>
+
+        <!-- Dataset Attribution Card -->
+        <article class="source-card" data-reveal aria-label="Sumber Dataset">
+          <div class="source-top">
+            <div>
+              <div class="source-kicker">Sumber Dataset Publik • Hugging Face</div>
+              <h3 class="source-title">Twitter Sentiment Analysis: Prabowo's First 100 Days</h3>
+              <span class="source-code">KidzRizal/twitter-sentiment-analysis</span>
+            </div>
+            <a class="source-cta" href="https://huggingface.co/datasets/KidzRizal/twitter-sentiment-analysis" target="_blank" rel="noopener noreferrer">
+              Buka Dataset di Hugging Face
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7"/><path d="M7 7h10v10"/>
+              </svg>
+            </a>
+          </div>
+          <div class="source-meta-grid">
+            <div class="source-meta-item">
+              <div class="source-meta-label">Pembuat &amp; Afiliasi</div>
+              <div class="source-meta-val">Muhammad Rizal Wicaksono (Skripsi, Universitas Bina Nusantara, 2025)</div>
+            </div>
+            <div class="source-meta-item">
+              <div class="source-meta-label">Periode Cakupan</div>
+              <div class="source-meta-val">100 hari pertama pemerintahan Presiden Prabowo Subianto (periode 2024–2029)</div>
+            </div>
+            <div class="source-meta-item">
+              <div class="source-meta-label">Lisensi Penggunaan</div>
+              <div class="source-meta-val">CC BY-NC-SA 4.0 (penggunaan non-komersial dengan atribusi)</div>
+            </div>
+            <div class="source-meta-item">
+              <div class="source-meta-label">Tautan Resmi</div>
+              <div class="source-meta-val">
+                <a href="https://huggingface.co/datasets/KidzRizal/twitter-sentiment-analysis" target="_blank" rel="noopener noreferrer">huggingface.co/datasets/KidzRizal/twitter-sentiment-analysis</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="disclaimer" data-reveal>
+          <strong>Catatan Penting untuk Pembaca:</strong> Angka di halaman ini menggambarkan <strong>suara pengguna X (Twitter) berbahasa Indonesia di dalam korpus dataset ini (n = 9.133 tweet)</strong>, bukan survei acak seluruh warga negara Indonesia. Pengguna X cenderung lebih vokal dan kritis dibanding populasi umum.
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Dibuat dari proyek riset terbuka
+      <a href="https://github.com/Ibadd/Data-Collection-X-NLP" target="_blank" rel="noopener noreferrer">Ibadd/Data-Collection-X-NLP</a>
+      • Sumber dataset:
+      <a href="https://huggingface.co/datasets/KidzRizal/twitter-sentiment-analysis" target="_blank" rel="noopener noreferrer">KidzRizal/twitter-sentiment-analysis</a>
+      (CC BY-NC-SA 4.0) • Data agregat &amp; kutipan anonim untuk edukasi publik.
+    </footer>
+  </div>
+
+  <script>
+    let DATA = null;
+    let waffleMode = "clean";
+    let waffleBuilt = false;
+    let topicSort = "total";
+    let selectedTopicId = null;
+    let selectedQuoteTab = "all";
+    let revealObserver = null;
+
+    const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const PERSON_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8z"/></svg>`;
+
+    const LABELS = {
+      negative: { name: "Negatif (Kritik / Kecewa)", short: "Negatif", color: "#d62849", cls: "neg" },
+      neutral: { name: "Netral (Berita / Info / Tanya)", short: "Netral", color: "#4d6478", cls: "neu" },
+      positive: { name: "Positif (Dukungan / Apresiasi)", short: "Positif", color: "#15805d", cls: "pos" }
+    };
+
+    const fmt = (n) => new Intl.NumberFormat("id-ID").format(Math.round(n));
+    const fmtPct = (n) => `${Number(n).toFixed(1)}%`;
+
+    /* Smooth Corbel count-up (cubic-out) */
+    function animateCount(el, to, { from = 0, duration = 1050, delay = 0, formatter = fmt } = {}) {
+      if (!el) return;
+      if (REDUCED_MOTION) {
+        el.textContent = formatter(to);
+        return;
+      }
+      const startTime = performance.now() + delay;
+      const diff = to - from;
+      function tick(now) {
+        if (now < startTime) {
+          requestAnimationFrame(tick);
+          return;
+        }
+        const t = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = formatter(from + diff * eased);
+        if (t < 1) requestAnimationFrame(tick);
+        else el.textContent = formatter(to);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    /* Corbel Sliding Segmented Pill Positioning */
+    function positionThumb(container) {
+      if (!container) return;
+      const thumb = container.querySelector(".seg-thumb");
+      const active = container.querySelector(".seg-btn.active");
+      if (!thumb || !active) return;
+      thumb.style.width = `${active.offsetWidth}px`;
+      thumb.style.transform = `translate3d(${active.offsetLeft}px, 0, 0)`;
+    }
+
+    function syncAllThumbs() {
+      document.querySelectorAll(".seg-control").forEach(positionThumb);
+    }
+
+    /* IntersectionObserver for Scroll-Reveal & Active Top Nav */
+    function setupRevealObserver() {
+      if (REDUCED_MOTION || !("IntersectionObserver" in window)) {
+        document.querySelectorAll("[data-reveal]").forEach(el => el.classList.add("is-visible"));
+        return;
+      }
+      if (!revealObserver) {
+        revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+      }
+      document.querySelectorAll("[data-reveal]:not(.is-visible)").forEach(el => revealObserver.observe(el));
+    }
+
+    function setupActiveNav() {
+      const links = Array.from(document.querySelectorAll("#top-nav a"));
+      const sections = links
+        .map(a => document.querySelector(a.getAttribute("href")))
+        .filter(Boolean);
+      if (!("IntersectionObserver" in window) || !sections.length) return;
+
+      const navObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = `#${entry.target.id}`;
+            links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === id));
+          }
+        });
+      }, { rootMargin: "-30% 0px -55% 0px" });
+      sections.forEach(sec => navObs.observe(sec));
+    }
+
+    async function init() {
+      try {
+        const res = await fetch("./data/dashboard_data.json");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        DATA = await res.json();
+        selectedTopicId = DATA.topics[0].id;
+        renderHero();
+        renderWaffle(true);
+        renderTopics();
+        renderTopicDetail(false);
+        renderSankey();
+        renderSarcasm();
+        renderLanguage();
+        renderWordStats();
+
+        setupRevealObserver();
+        setupActiveNav();
+        requestAnimationFrame(syncAllThumbs);
+        window.addEventListener("resize", syncAllThumbs);
+      } catch (err) {
+        document.body.innerHTML = `<div style="max-width:600px;margin:80px auto;padding:24px;font-family:sans-serif;background:#fff;border-radius:18px;">
+          <h2>Gagal memuat data dashboard</h2>
+          <p style="margin:10px 0;">Pastikan halaman dibuka lewat server lokal (mis. <code>http://localhost:8765</code>) atau GitHub Pages, bukan langsung klik file <code>file://</code>.</p>
+          <pre>${err}</pre>
+        </div>`;
+      }
+    }
+
+    function renderHero() {
+      const o = DATA.overall;
+      const el = document.getElementById("hero-kpis");
+      const tiles = [
+        {
+          id: "kpi-neg",
+          tone: "tone-coral",
+          label: "Suara Negatif",
+          badge: "Terbesar",
+          val: o.clean.negative.pct,
+          isPct: true,
+          countText: `${fmt(o.clean.negative.count)} tweet`,
+          sub: "Kritik kebijakan, kecewa, atau sindiran",
+          visual: "ring",
+          share: o.clean.negative.pct / 100
+        },
+        {
+          id: "kpi-neu",
+          tone: "tone-sky",
+          label: "Suara Netral",
+          badge: "Informatif",
+          val: o.clean.neutral.pct,
+          isPct: true,
+          countText: `${fmt(o.clean.neutral.count)} tweet`,
+          sub: "Berita faktual, pertanyaan, atau diskusi datar",
+          visual: "bars",
+          bars: [52, 68, 44, 76, 62]
+        },
+        {
+          id: "kpi-pos",
+          tone: "tone-mint",
+          label: "Suara Positif",
+          badge: "Apresiasi",
+          val: o.clean.positive.pct,
+          isPct: true,
+          countText: `${fmt(o.clean.positive.count)} tweet`,
+          sub: "Dukungan, doa, atau pujian langsung",
+          visual: "ring",
+          share: o.clean.positive.pct / 100
+        },
+        {
+          id: "kpi-off",
+          tone: "tone-lemon",
+          label: "Melenceng Topik",
+          badge: `${o.off_topic_pct}% disaring`,
+          val: o.total_off_topic,
+          isPct: false,
+          countText: `dari ${fmt(o.total_cleaned)} tweet`,
+          sub: "Konten spam & luar topik dibersihkan",
+          visual: "bars",
+          bars: [85, 72, 58, 40, 26]
+        }
+      ];
+
+      el.innerHTML = tiles.map((t, idx) => {
+        const ringOffset = (106.8 * (1 - (t.share || 0))).toFixed(1);
+        const visualHtml = t.visual === "ring"
+          ? `<div class="mini-ring" aria-hidden="true">
+               <svg viewBox="0 0 44 44">
+                 <circle class="track" cx="22" cy="22" r="17"></circle>
+                 <circle class="arc" cx="22" cy="22" r="17" data-target-offset="${ringOffset}"></circle>
+               </svg>
+             </div>`
+          : `<div class="mini-bars" aria-hidden="true">
+               ${t.bars.map((v, bi) => `<span style="--y:${100 - v}%; --d:${220 + bi * 55}ms;"><i></i></span>`).join("")}
+             </div>`;
+
+        return `
+          <article class="kpi-tile ${t.tone}" data-reveal style="--rev-delay: ${idx * 75}ms;">
+            <div class="kpi-head">
+              <div class="kpi-label">${t.label}</div>
+              <span class="kpi-badge">${t.badge}</span>
+            </div>
+            <div class="kpi-body">
+              <div>
+                <div class="kpi-val" id="${t.id}">0</div>
+                <div class="kpi-count">${t.countText}</div>
+              </div>
+              ${visualHtml}
+            </div>
+            <div class="kpi-foot">${t.sub}</div>
+          </article>
+        `;
+      }).join("");
+
+      tiles.forEach((t, idx) => {
+        const target = document.getElementById(t.id);
+        animateCount(target, t.val, {
+          duration: 1150,
+          delay: 140 + idx * 80,
+          formatter: t.isPct ? fmtPct : fmt
+        });
+      });
+
+      requestAnimationFrame(() => {
+        el.querySelectorAll("circle.arc").forEach(arc => {
+          arc.style.strokeDashoffset = arc.getAttribute("data-target-offset");
+        });
+      });
+    }
+
+    function setWaffleMode(mode) {
+      if (waffleMode === mode) return;
+      waffleMode = mode;
+      const cleanBtn = document.getElementById("btn-waffle-clean");
+      const oldBtn = document.getElementById("btn-waffle-old");
+      cleanBtn.classList.toggle("active", mode === "clean");
+      oldBtn.classList.toggle("active", mode === "old_ai");
+      cleanBtn.setAttribute("aria-selected", String(mode === "clean"));
+      oldBtn.setAttribute("aria-selected", String(mode === "old_ai"));
+      positionThumb(document.getElementById("seg-waffle"));
+      renderWaffle(false);
+    }
+
+    function renderWaffle(isInitial) {
+      const src = DATA.overall[waffleMode];
+      const negN = Math.round(src.negative.pct);
+      const neuN = Math.round(src.neutral.pct);
+      const posN = 100 - negN - neuN;
+
+      const grid = document.getElementById("waffle-grid");
+      if (!waffleBuilt) {
+        let html = "";
+        for (let i = 0; i < 100; i++) {
+          const row = Math.floor(i / 10);
+          const col = i % 10;
+          const delay = (row + col) * 16;
+          html += `<div class="waffle-cell" style="--w-delay:${delay}ms;">${PERSON_SVG}</div>`;
+        }
+        grid.innerHTML = html;
+        waffleBuilt = true;
+      }
+
+      const cells = grid.querySelectorAll(".waffle-cell");
+      cells.forEach((cell, i) => {
+        let cls = "pos", title = "Positif";
+        if (i < negN) { cls = "neg"; title = "Negatif"; }
+        else if (i < negN + neuN) { cls = "neu"; title = "Netral"; }
+
+        const changed = !cell.classList.contains(cls);
+        cell.classList.remove("neg", "neu", "pos", "wave-pop");
+        cell.classList.add(cls);
+        cell.title = title;
+        if (!REDUCED_MOTION && (isInitial || changed)) {
+          void cell.offsetWidth;
+          cell.classList.add("wave-pop");
+        }
+      });
+
+      const takeaway = document.getElementById("waffle-takeaway");
+      if (waffleMode === "clean") {
+        takeaway.innerHTML = `Dari 100 suara netizen X yang relevan, hampir <strong>setengahnya (${negN} orang)</strong> bernada negatif, <strong>${neuN} orang</strong> netral, dan <strong>${posN} orang</strong> positif.`;
+      } else {
+        takeaway.innerHTML = `Sebelum dicek ulang, AI lama membuat suasana tampak <strong>hampir imbang</strong> (${negN} negatif, ${neuN} netral, ${posN} positif) karena banyak sarkasme terbaca sebagai pujian.`;
+      }
+
+      const legend = document.getElementById("waffle-legend");
+      const rows = [
+        { k: "negative", n: negN, note: "Kritik kebijakan, keluhan, sindiran" },
+        { k: "neutral", n: neuN, note: "Berita faktual, pertanyaan, info" },
+        { k: "positive", n: posN, note: "Dukungan, apresiasi, harapan baik" }
+      ];
+      legend.innerHTML = rows.map(r => {
+        const meta = LABELS[r.k];
+        return `
+          <div class="legend-row ${meta.cls}">
+            <div class="legend-left">
+              <div class="legend-swatch" style="background:${meta.color}"></div>
+              <div>
+                <div class="legend-title">${meta.short}</div>
+                <div class="legend-note">${r.note}</div>
+              </div>
+            </div>
+            <div>
+              <div class="legend-big" style="color:${meta.color}">
+                <span data-waffle-num="${r.k}">${r.n}</span>
+                <span style="font-size:13px;font-weight:700;">dari 100</span>
+              </div>
+              <div class="legend-small">${src[r.k].pct}% (${fmt(src[r.k].count)} tweet)</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      if (!isInitial) {
+        rows.forEach((r, idx) => {
+          const numEl = legend.querySelector(`[data-waffle-num="${r.k}"]`);
+          animateCount(numEl, r.n, { from: 0, duration: 520, delay: idx * 50, formatter: (v) => String(Math.round(v)) });
+        });
+      }
+    }
+
+    function sortTopics(by) {
+      topicSort = by;
+      ["total", "neg", "pos"].forEach(id => {
+        const active =
+          (id === "total" && by === "total") ||
+          (id === "neg" && by === "neg_pct") ||
+          (id === "pos" && by === "pos_pct");
+        document.getElementById(`sort-${id}`).classList.toggle("active", active);
+      });
+      positionThumb(document.getElementById("seg-sort"));
+      renderTopics();
+    }
+
+    function selectTopic(id) {
+      selectedTopicId = id;
+      selectedQuoteTab = "all";
+      renderTopics();
+      renderTopicDetail(true);
+    }
+
+    function renderTopics() {
+      const sorted = [...DATA.topics].sort((a, b) => b[topicSort] - a[topicSort]);
+      const container = document.getElementById("topics-list");
+      container.innerHTML = sorted.map(t => `
+        <div class="topic-row ${t.id === selectedTopicId ? "active" : ""}" role="button" tabindex="0"
+             onclick="selectTopic('${t.id}')"
+             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTopic('${t.id}');}">
+          <div class="topic-top">
+            <div class="topic-name">${t.name}</div>
+            <div class="topic-count">${fmt(t.total)} tweet (${t.share_pct}%)</div>
+          </div>
+          <div class="stack-bar">
+            <div class="seg-neg" style="width:${t.neg_pct}%" title="Negatif ${t.neg_pct}%"></div>
+            <div class="seg-neu" style="width:${t.neu_pct}%" title="Netral ${t.neu_pct}%"></div>
+            <div class="seg-pos" style="width:${t.pos_pct}%" title="Positif ${t.pos_pct}%"></div>
+          </div>
+          <div class="topic-pcts">
+            <span class="text-neg">Negatif ${t.neg_pct}%</span>
+            <span class="text-neu">Netral ${t.neu_pct}%</span>
+            <span class="text-pos">Positif ${t.pos_pct}%</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function setQuoteTab(tab) {
+      selectedQuoteTab = tab;
+      renderTopicDetail(false);
+    }
+
+    function renderTopicDetail(animatePanel) {
+      const t = DATA.topics.find(x => x.id === selectedTopicId) || DATA.topics[0];
+      const panel = document.getElementById("topic-detail");
+
+      const allQuotes = [
+        ...t.quotes.negative.map(q => ({ type: "negative", text: q })),
+        ...t.quotes.neutral.map(q => ({ type: "neutral", text: q })),
+        ...t.quotes.positive.map(q => ({ type: "positive", text: q }))
+      ];
+      const shown = selectedQuoteTab === "all"
+        ? allQuotes
+        : allQuotes.filter(q => q.type === selectedQuoteTab);
+
+      panel.innerHTML = `
+        <div class="${animatePanel ? "detail-animate" : ""}">
+          <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--cb-primary-ink);">Sorotan Topik</div>
+          <h3 style="font-size:22px;font-weight:800;letter-spacing:-0.02em;margin:4px 0 6px;">${t.name}</h3>
+          <p style="font-size:14px;color:var(--cb-muted);margin-bottom:16px;">${t.desc}</p>
+
+          <div class="mini-stat-grid">
+            <div class="mini-stat neg">
+              <div class="text-neg" style="font-size:21px;font-weight:800;">${t.neg_pct}%</div>
+              <div style="font-size:11px;font-weight:700;color:var(--cb-muted);">Negatif (${fmt(t.negative)})</div>
+            </div>
+            <div class="mini-stat neu">
+              <div class="text-neu" style="font-size:21px;font-weight:800;">${t.neu_pct}%</div>
+              <div style="font-size:11px;font-weight:700;color:var(--cb-muted);">Netral (${fmt(t.neutral)})</div>
+            </div>
+            <div class="mini-stat pos">
+              <div class="text-pos" style="font-size:21px;font-weight:800;">${t.pos_pct}%</div>
+              <div style="font-size:11px;font-weight:700;color:var(--cb-muted);">Positif (${fmt(t.positive)})</div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            <div style="font-size:13px;font-weight:800;">Contoh Suara Netizen (Anonim)</div>
+            <div class="seg-control seg-sm" id="seg-quotes">
+              <span class="seg-thumb" aria-hidden="true"></span>
+              ${["all", "negative", "neutral", "positive"].map(k => `
+                <button class="seg-btn ${selectedQuoteTab === k ? "active" : ""}" onclick="setQuoteTab('${k}')">
+                  ${k === "all" ? "Semua" : LABELS[k].short}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div>
+            ${shown.map((q, qi) => {
+              const m = LABELS[q.type];
+              return `
+                <div class="quote-card ${m.cls}" style="--q-delay:${qi * 45}ms;">
+                  <div class="quote-tag" style="color:${m.color}">${m.short}</div>
+                  <div>“${escapeHtml(q.text)}”</div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+      requestAnimationFrame(() => positionThumb(document.getElementById("seg-quotes")));
+    }
+
+    function renderSankey() {
+      const svg = document.getElementById("sankey-svg");
+      const order = ["negative", "neutral", "positive"];
+      const H = 310;
+      const leftX = 160, rightX = 580, nodeW = 22, gap = 16;
+      const usableH = H - 60 - gap * 2;
+      const total = DATA.overall.total_relevant;
+
+      const leftTotals = {}, rightTotals = {};
+      order.forEach(k => {
+        leftTotals[k] = DATA.overall.old_ai[k].count;
+        rightTotals[k] = DATA.overall.clean[k].count;
+      });
+
+      const leftPos = {}, rightPos = {};
+      let ly = 36, ry = 36;
+      order.forEach(k => {
+        const lh = (leftTotals[k] / total) * usableH;
+        const rh = (rightTotals[k] / total) * usableH;
+        leftPos[k] = { y: ly, h: lh, offset: 0 };
+        rightPos[k] = { y: ry, h: rh, offset: 0 };
+        ly += lh + gap;
+        ry += rh + gap;
+      });
+
+      let parts = [];
+      parts.push(`<text x="${leftX}" y="20" font-size="11.5" font-weight="800" fill="#4c5a65" letter-spacing="0.04em">AI LAMA (SEBELUM DICEK)</text>`);
+      parts.push(`<text x="${rightX + nodeW}" y="20" text-anchor="end" font-size="11.5" font-weight="800" fill="#4c5a65" letter-spacing="0.04em">HASIL BERSIH (TERKALIBRASI)</text>`);
+
+      DATA.sankey_flows.forEach((fl, idx) => {
+        const h = (fl.count / total) * usableH;
+        const y0 = leftPos[fl.from].y + leftPos[fl.from].offset + h / 2;
+        const y1 = rightPos[fl.to].y + rightPos[fl.to].offset + h / 2;
+        leftPos[fl.from].offset += h;
+        rightPos[fl.to].offset += h;
+
+        const x0 = leftX + nodeW;
+        const x1 = rightX;
+        const cx = (x0 + x1) / 2;
+        const strokeColor = LABELS[fl.to].color;
+        const isFlip = fl.from === "positive" && fl.to === "negative";
+        parts.push(`
+          <path
+            class="flow-path ${isFlip ? "highlight" : ""}"
+            data-flow-idx="${idx}"
+            d="M ${x0} ${y0} C ${cx} ${y0}, ${cx} ${y1}, ${x1} ${y1}"
+            stroke="${strokeColor}"
+            stroke-width="${Math.max(h, 1.5)}"
+            onmouseenter="hoverFlow(this,'${fl.from}','${fl.to}',${fl.count})"
+            onmouseleave="unhoverFlow(this)"
+          />
+        `);
+      });
+
+      order.forEach(k => {
+        const m = LABELS[k];
+        const lp = leftPos[k], rp = rightPos[k];
+        parts.push(`<rect x="${leftX}" y="${lp.y}" width="${nodeW}" height="${lp.h}" rx="7" fill="${m.color}" />`);
+        parts.push(`<text x="${leftX - 10}" y="${lp.y + lp.h / 2 - 4}" text-anchor="end" font-size="13.5" font-weight="800" fill="#14202a">${m.short}</text>`);
+        parts.push(`<text x="${leftX - 10}" y="${lp.y + lp.h / 2 + 13}" text-anchor="end" font-size="12" font-weight="600" fill="#4c5a65">${DATA.overall.old_ai[k].pct}% (${fmt(leftTotals[k])})</text>`);
+
+        parts.push(`<rect x="${rightX}" y="${rp.y}" width="${nodeW}" height="${rp.h}" rx="7" fill="${m.color}" />`);
+        parts.push(`<text x="${rightX + nodeW + 10}" y="${rp.y + rp.h / 2 - 4}" text-anchor="start" font-size="13.5" font-weight="800" fill="#14202a">${m.short}</text>`);
+        parts.push(`<text x="${rightX + nodeW + 10}" y="${rp.y + rp.h / 2 + 13}" text-anchor="start" font-size="12" font-weight="600" fill="#4c5a65">${DATA.overall.clean[k].pct}% (${fmt(rightTotals[k])})</text>`);
+      });
+
+      svg.innerHTML = parts.join("");
+    }
+
+    function hoverFlow(pathEl, from, to, count) {
+      const svg = document.getElementById("sankey-svg");
+      svg.classList.add("has-hover");
+      svg.querySelectorAll(".flow-path.is-hovered").forEach(p => p.classList.remove("is-hovered"));
+      pathEl.classList.add("is-hovered");
+      showFlowInfo(from, to, count);
+    }
+
+    function unhoverFlow(pathEl) {
+      const svg = document.getElementById("sankey-svg");
+      pathEl.classList.remove("is-hovered");
+      svg.classList.remove("has-hover");
+    }
+
+    function showFlowInfo(from, to, count) {
+      const pct = ((count / DATA.overall.total_relevant) * 100).toFixed(1);
+      const tip = document.getElementById("sankey-tooltip");
+      if (from === to) {
+        tip.innerHTML = `<span><strong>${fmt(count)} tweet (${pct}%)</strong> tetap berada di kelas <strong>${LABELS[to].short}</strong> (AI lama dan hasil bersih sepakat).</span>`;
+      } else {
+        tip.innerHTML = `<span><strong>${fmt(count)} tweet (${pct}%)</strong> awalnya dilabeli <strong>${LABELS[from].short}</strong> oleh AI lama, lalu terkoreksi menjadi <strong>${LABELS[to].short}</strong> setelah diperiksa ulang.</span>`;
+      }
+    }
+
+    function renderSarcasm() {
+      const el = document.getElementById("sarcasm-grid");
+      el.innerHTML = DATA.sarcasm_examples.map((ex, idx) => `
+        <div class="sarcasm-card" data-reveal style="--rev-delay: ${idx * 65}ms;">
+          <div style="font-size:14.2px; color:var(--cb-text); line-height:1.52;">“${escapeHtml(ex.text)}”</div>
+          <div class="badge-pair">
+            <span class="badge badge-old">${ex.old_label}</span>
+            <span style="color:var(--cb-muted);">→</span>
+            <span class="badge badge-true">${ex.true_label}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderLanguage() {
+      const el = document.getElementById("lang-grid");
+      el.innerHTML = ["negative", "neutral", "positive"].map((k, idx) => {
+        const m = LABELS[k];
+        const block = DATA.language[k];
+        return `
+          <div class="lang-card" data-reveal style="--rev-delay: ${idx * 75}ms;">
+            <div class="lang-head">
+              <div style="font-size:18px;font-weight:800;color:${m.color}">${m.short}</div>
+              <div style="font-size:12px;font-weight:700;color:var(--cb-muted);">Frasa &amp; Emoji Khas</div>
+            </div>
+            <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:var(--cb-faint);margin-bottom:8px;">Frasa Paling Ciri Khas</div>
+            ${block.phrases.slice(0, 5).map(p => `
+              <div class="phrase-chip">
+                <span>“${escapeHtml(p.phrase)}”</span>
+                <span class="phrase-cnt">${fmt(p.count)}×</span>
+              </div>
+            `).join("")}
+
+            <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:var(--cb-faint);margin-top:16px;margin-bottom:6px;">Emoji Terpopuler</div>
+            <div class="emoji-grid">
+              ${block.emojis.slice(0, 6).map(e => `
+                <div class="emoji-item">
+                  <span class="emoji-char">${e.emoji}</span>
+                  <div>
+                    <div style="font-weight:800;">${fmt(e.count)}×</div>
+                    <div style="color:var(--cb-muted);font-size:11px;">${e.meaning}</div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderWordStats() {
+      const el = document.getElementById("word-grid");
+      el.innerHTML = ["negative", "neutral", "positive"].map((k, idx) => {
+        const m = LABELS[k];
+        const ws = DATA.word_stats[k];
+        return `
+          <div class="word-box">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;">
+              <span style="font-weight:800;font-size:15.5px;color:${m.color}">${m.short}</span>
+              <span style="font-size:12.5px;font-weight:800;background:var(--cb-well);padding:3px 9px;border-radius:999px;">Median ${ws.median} kata</span>
+            </div>
+            ${ws.buckets.map((b, bi) => `
+              <div class="bucket-row">
+                <div class="bucket-top">
+                  <span>${b.bucket}</span>
+                  <span>${b.pct}%</span>
+                </div>
+                <div class="bucket-track">
+                  <div class="bucket-fill" style="width:${b.pct}%;background:${m.color};--b-delay:${idx * 90 + bi * 70}ms;"></div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    init();
+  </script>
+</body>
+</html>

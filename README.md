@@ -4,6 +4,8 @@ Membangun pipeline NLP yang dapat direproduksi: pengumpulan teks publik X berbah
 
 > **Status:** Tahap 1 sampai 7 + Iterasi *Data-Centric AI* (**Full Gemini 4 Neon Relabeling** & Retraining) selesai. Pembersihan label latih melonjakkan Macro-F1 BiLSTM pada `test_gold` manusia dari **0,3703** menjadi **0,6772** (+30,7 poin) dan menghasilkan konklusi distribusi sentimen final di [`docs/EVALUATION_REPORT.md`](docs/EVALUATION_REPORT.md).
 
+> **Dashboard Interaktif (GitHub Pages):** [Lihat Cerita Data Interaktif](https://ibadd.github.io/Data-Collection-X-NLP/)
+
 ## Ringkasan Hasil & Visualisasi
 
 ### 1. Distribusi Sentimen Publik X (Korpus Bersih Relevan, n = 9.133)

@@ -1,0 +1,631 @@
+{
+  "meta": {
+    "title": "Suara Netizen X soal Pemerintahan RI",
+    "subtitle": "Membedah 9.133 tweet berbahasa Indonesia secara jujur, bebas jebakan sarkasme.",
+    "gold_n": 124
+  },
+  "overall": {
+    "total_cleaned": 9465,
+    "total_relevant": 9133,
+    "total_off_topic": 332,
+    "off_topic_pct": 3.5,
+    "clean": {
+      "negative": {
+        "count": 4351,
+        "pct": 47.6
+      },
+      "neutral": {
+        "count": 2786,
+        "pct": 30.5
+      },
+      "positive": {
+        "count": 1996,
+        "pct": 21.9
+      }
+    },
+    "old_ai": {
+      "negative": {
+        "count": 2997,
+        "pct": 32.8
+      },
+      "neutral": {
+        "count": 2903,
+        "pct": 31.8
+      },
+      "positive": {
+        "count": 3233,
+        "pct": 35.4
+      }
+    }
+  },
+  "sankey_flows": [
+    {
+      "from": "negative",
+      "to": "negative",
+      "count": 1930
+    },
+    {
+      "from": "negative",
+      "to": "neutral",
+      "count": 771
+    },
+    {
+      "from": "negative",
+      "to": "positive",
+      "count": 296
+    },
+    {
+      "from": "neutral",
+      "to": "negative",
+      "count": 1297
+    },
+    {
+      "from": "neutral",
+      "to": "neutral",
+      "count": 1005
+    },
+    {
+      "from": "neutral",
+      "to": "positive",
+      "count": 601
+    },
+    {
+      "from": "positive",
+      "to": "negative",
+      "count": 1124
+    },
+    {
+      "from": "positive",
+      "to": "neutral",
+      "count": 1010
+    },
+    {
+      "from": "positive",
+      "to": "positive",
+      "count": 1099
+    }
+  ],
+  "topics": [
+    {
+      "id": "ekonomi",
+      "name": "Ekonomi, Harga & Tarif",
+      "short": "Ekonomi & Tarif",
+      "desc": "Harga kebutuhan pokok, pajak, tarif dagang, daya beli, PHK, UMKM, hingga hilirisasi.",
+      "total": 2374,
+      "share_pct": 26.0,
+      "negative": 833,
+      "neutral": 630,
+      "positive": 911,
+      "neg_pct": 35.1,
+      "neu_pct": 26.5,
+      "pos_pct": 38.4,
+      "quotes": {
+        "negative": [
+          "MBG solusi utk segala nya Termasuk lawan kebijakan AS soal tarif impor Amazing, right !!!",
+          "ngomong sampe berbusa-busa tentang EKONOMI JIHAU. Tapi kelakuannya sebaliknya. Danantara-pun jadi kendaraan. HAUS SETELAH 20 TAHUN TAK BERKUASA. Kini bukan lagi melepas…"
+        ],
+        "neutral": [
+          "🧵 THREAD | Strategi Prabowo Hadapi Tarif Impor Trump: Diplomasi, Diversifikasi, dan Danantara"
+        ],
+        "positive": [
+          "Hahaha emang bner orang desa ga main saham, udah pro rakyat aja lu kritik, itu udah lama pemutihan umkm, ambruknya barusan",
+          "Melalui Undang-undang ini, pemerintah berupaya mengurangi birokrasi yang memperlambat pertumbuhan ekonomi"
+        ]
+      }
+    },
+    {
+      "id": "kabinet",
+      "name": "Kabinet & 100 Hari Kerja",
+      "short": "Kabinet & Kinerja",
+      "desc": "Evaluasi kinerja menteri, Kabinet Merah Putih, program 100 hari, dan efisiensi anggaran.",
+      "total": 2221,
+      "share_pct": 24.3,
+      "negative": 1009,
+      "neutral": 775,
+      "positive": 437,
+      "neg_pct": 45.4,
+      "neu_pct": 34.9,
+      "pos_pct": 19.7,
+      "quotes": {
+        "negative": [
+          "Aelah pantes komen2 si pro pada \"yaelah baru 100 hari, sabar\" \"dipikir presiden kayak ketua kelas\" \"mahasew4\" 🙂",
+          "Layak masuk dalam daftar reshuflle 100 Hari kinerja Kabinet Presiden @[akun]"
+        ],
+        "neutral": [
+          "Presiden RI Prabowo Subianto geram dengan tingkah koruptor di Indonesia. Prabowo merasa 100 hari sudah cukup untuk memberikan kesempatan kepada koruptor untuk mengembalikan…"
+        ],
+        "positive": [
+          "Halo #SobATRBPN, Simak bersama yuk video rekap 100 Hari Kerja Bersama Kabinet Merah Putih Presiden Prabowo Subianto berikut. Melangkah ke depan dengan Optimis 🇮🇩🇮🇩🇮🇩",
+          "Keamanan nasional yang kokoh dan efisiensi tinggi kini sejajar berkat RUU TNI dengan bantuan tenaga profesional #RUUTNIPerkuatNKRI TNI Perkuat Pertahanan"
+        ]
+      }
+    },
+    {
+      "id": "politik",
+      "name": "Dinamika Politik & Janji Kampanye",
+      "short": "Politik & Janji",
+      "desc": "Hubungan politik dengan Jokowi/Gibran, janji kampanye, partai, dan DPR.",
+      "total": 1597,
+      "share_pct": 17.5,
+      "negative": 898,
+      "neutral": 468,
+      "positive": 231,
+      "neg_pct": 56.2,
+      "neu_pct": 29.3,
+      "pos_pct": 14.5,
+      "quotes": {
+        "negative": [
+          "ini pemerintahannya prabowo gibran kerja ga sih? negara kacau banget ini loh, gaada solusi pula!",
+          "Prabowo butuh modal untuk mengalahkan Anies di pilpres kemarin,kumpulin modal saat jadi menhan,kalo bukan karena bantuan nya Jokowi dia bisa apa,,"
+        ],
+        "neutral": [
+          "Asset mega jauh lebih besar di pemerintahan khususnya di parlemen sebagai partai pemenang pemilu, ketimbang Jokowi yang hanya mewariskan gibran sebagai wapres."
+        ],
+        "positive": [
+          "Pemeriksaan kesehatan gratis untuk warga Indonesia! Sukseskan program Prabowo-Gibran demi masa depan yang sehat! #PemeriksaanKesehatanGratis",
+          "100 Hari Kabinet Merah Putih Presiden Republik Indonesia Prabowo Subianto dan Wakil Presiden Gibran Rakabuming Raka. \"Bersama Indonesia Maju Menuju Indonesia Emas 2045\" .…"
+        ]
+      }
+    },
+    {
+      "id": "hukum",
+      "name": "Hukum & Korupsi",
+      "short": "Hukum & Korupsi",
+      "desc": "Pemberantasan korupsi, penegakan hukum, koruptor, dan keadilan.",
+      "total": 1220,
+      "share_pct": 13.4,
+      "negative": 705,
+      "neutral": 398,
+      "positive": 117,
+      "neg_pct": 57.8,
+      "neu_pct": 32.6,
+      "pos_pct": 9.6,
+      "quotes": {
+        "negative": [
+          "Ketua KPK pilihan Mulyono pasti akan menyerang kebijakan Prabowo. Prabowo lemah.",
+          "Walaupun ada perkataan nya si fufufafa seperti itu,tapi pak Prabowo gak akan berani bertindak tegas terhadap fufufafa ini, soalnya sama-sama menyandera kasus hukum."
+        ],
+        "neutral": [
+          "Presiden RI Prabowo Subianto geram dengan tingkah koruptor di Indonesia. Prabowo merasa 100 hari sudah cukup untuk memberikan kesempatan kepada koruptor untuk mengembalikan…"
+        ],
+        "positive": [
+          "Akhirnya langkah konkret untuk berantas korupsi! Kami dukung penuh pemerintahan Prabowo dalam memberantas kejahatan ini!",
+          "KOMITMEN PRESIDEN PRABOWO SUBIANTO MENINDAK TEGAS MAFIA MIGAS DEMI KEADILAN DAN KEMAKMURAN BANGSA"
+        ]
+      }
+    },
+    {
+      "id": "pendidikan",
+      "name": "Pendidikan & Kesejahteraan",
+      "short": "Pendidikan & Bansos",
+      "desc": "Sekolah, guru, beasiswa, kesehatan, dan bantuan sosial bagi warga.",
+      "total": 843,
+      "share_pct": 9.2,
+      "negative": 417,
+      "neutral": 274,
+      "positive": 152,
+      "neg_pct": 49.5,
+      "neu_pct": 32.5,
+      "pos_pct": 18.0,
+      "quotes": {
+        "negative": [
+          "Prabowo butuh modal untuk mengalahkan Anies di pilpres kemarin,kumpulin modal saat jadi menhan,kalo bukan karena bantuan nya Jokowi dia bisa apa,,",
+          "Minta bantuan aguan cs untuk borong saham,sapa tahu bisa naik dikit minimal enggak amblas lebih dalam"
+        ],
+        "neutral": [
+          "ingat juga, prabowo bisa jadi presiden skrg kan karena dapat bantuan dari yg kalian pilih di tahun 2019. gausah sok suci lah 🤣"
+        ],
+        "positive": [
+          "Keamanan nasional yang kokoh dan efisiensi tinggi kini sejajar berkat RUU TNI dengan bantuan tenaga profesional #RUUTNIPerkuatNKRI TNI Perkuat Pertahanan",
+          "Pemeriksaan kesehatan gratis untuk warga Indonesia! Sukseskan program Prabowo-Gibran demi masa depan yang sehat! #PemeriksaanKesehatanGratis"
+        ]
+      }
+    },
+    {
+      "id": "danantara",
+      "name": "Danantara & BUMN",
+      "short": "Danantara & BUMN",
+      "desc": "Pembentukan lembaga investasi Danantara dan tata kelola BUMN.",
+      "total": 602,
+      "share_pct": 6.6,
+      "negative": 245,
+      "neutral": 222,
+      "positive": 135,
+      "neg_pct": 40.7,
+      "neu_pct": 36.9,
+      "pos_pct": 22.4,
+      "quotes": {
+        "negative": [
+          "ngomong sampe berbusa-busa tentang EKONOMI JIHAU. Tapi kelakuannya sebaliknya. Danantara-pun jadi kendaraan. HAUS SETELAH 20 TAHUN TAK BERKUASA. Kini bukan lagi melepas…",
+          "Tapi nanti kata prabowo, org desa gak pake dollar, gk pake uero, gak pake yen. Yg penting MBG jalan, ada dana buat danantara udah Indonesia terang benderang 🥲"
+        ],
+        "neutral": [
+          "🧵 THREAD | Strategi Prabowo Hadapi Tarif Impor Trump: Diplomasi, Diversifikasi, dan Danantara"
+        ],
+        "positive": [
+          "Dukungan internet berkecepatan tinggi dari @[akun] sukseskan peresmian 17 stadion oleh Presiden Prabowo. Koneksi stabil, olahraga makin berkembang! @[akun] #telkomindonesia…",
+          "Cek kesehatan gratis dari Prabowo, karena kesehatan adalah investasi berharga"
+        ]
+      }
+    },
+    {
+      "id": "mbg",
+      "name": "Makan Bergizi Gratis (MBG)",
+      "short": "Program MBG",
+      "desc": "Perdebatan soal pelaksanaan, anggaran, dan manfaat program Makan Bergizi Gratis.",
+      "total": 443,
+      "share_pct": 4.9,
+      "negative": 303,
+      "neutral": 73,
+      "positive": 67,
+      "neg_pct": 68.4,
+      "neu_pct": 16.5,
+      "pos_pct": 15.1,
+      "quotes": {
+        "negative": [
+          "MBG solusi utk segala nya Termasuk lawan kebijakan AS soal tarif impor Amazing, right !!!",
+          "Seandainya suatu saat Indonesia diinvasi asing, solusi dari Prabowo juga MBG."
+        ],
+        "neutral": [
+          "apakah lebih baik APBN digunakan untuk program makan bergizi gratis atau digunakan untuk membangun pertanian, perkebunan dan industri UMKM?"
+        ],
+        "positive": [
+          "good job Pak Prabowo, solusi MBG bantu daya beli rakyat naik",
+          "Presiden Prabowo Subianto @[akun] meluncurkan Program Makan Bergizi Gratis (MBG) sebagai langkah nyata untuk meningkatkan kesejahteraan masyarakat, mengatasi gizi buruk, dan…"
+        ]
+      }
+    },
+    {
+      "id": "ruu_tni",
+      "name": "RUU TNI & Pertahanan",
+      "short": "RUU TNI",
+      "desc": "Sorotan publik terhadap revisi UU TNI, peran militer, dan isu pertahanan.",
+      "total": 382,
+      "share_pct": 4.2,
+      "negative": 240,
+      "neutral": 112,
+      "positive": 30,
+      "neg_pct": 62.8,
+      "neu_pct": 29.3,
+      "pos_pct": 7.9,
+      "quotes": {
+        "negative": [
+          "ruu TNI rapatnya diam2 dihotel pula kan tai kotok disambelin rezim @[akun] !!! sesuai UU nya dimane tante?",
+          "the heartbreak is real. punya temen yg kerja di pemerintahan but 0 comment about ruu tni. i think i just died"
+        ],
+        "neutral": [
+          "Terkait kritis RUU TNI : 1) Yang Posting Buzzer. 2) Yang Komentar Buzzer. 3). Yang Demo Buzzer. Sampai di sini kalian paham kan adek-adek.."
+        ],
+        "positive": [
+          "Keamanan nasional yang kokoh dan efisiensi tinggi kini sejajar berkat RUU TNI dengan bantuan tenaga profesional #RUUTNIPerkuatNKRI TNI Perkuat Pertahanan",
+          "Adu kuat framing \"RUU TNI\" vs \"ADILI JOKOWI\" dan harusnya RI 1 TIDAK BOLEH KALAH Anda adlh Presiden kami bpk @[akun] maju terus pantang mundur"
+        ]
+      }
+    }
+  ],
+  "word_stats": {
+    "negative": {
+      "median": 28,
+      "mean": 28.6,
+      "buckets": [
+        {
+          "bucket": "Singkat (1-10 kata)",
+          "count": 459,
+          "pct": 10.5
+        },
+        {
+          "bucket": "Sedang (11-20 kata)",
+          "count": 983,
+          "pct": 22.6
+        },
+        {
+          "bucket": "Panjang (21-35 kata)",
+          "count": 1517,
+          "pct": 34.9
+        },
+        {
+          "bucket": "Curhat Panjang (36+ kata)",
+          "count": 1392,
+          "pct": 32.0
+        }
+      ]
+    },
+    "neutral": {
+      "median": 23,
+      "mean": 25.5,
+      "buckets": [
+        {
+          "bucket": "Singkat (1-10 kata)",
+          "count": 443,
+          "pct": 15.9
+        },
+        {
+          "bucket": "Sedang (11-20 kata)",
+          "count": 745,
+          "pct": 26.7
+        },
+        {
+          "bucket": "Panjang (21-35 kata)",
+          "count": 984,
+          "pct": 35.3
+        },
+        {
+          "bucket": "Curhat Panjang (36+ kata)",
+          "count": 614,
+          "pct": 22.0
+        }
+      ]
+    },
+    "positive": {
+      "median": 17,
+      "mean": 22.1,
+      "buckets": [
+        {
+          "bucket": "Singkat (1-10 kata)",
+          "count": 201,
+          "pct": 10.1
+        },
+        {
+          "bucket": "Sedang (11-20 kata)",
+          "count": 1072,
+          "pct": 53.7
+        },
+        {
+          "bucket": "Panjang (21-35 kata)",
+          "count": 472,
+          "pct": 23.6
+        },
+        {
+          "bucket": "Curhat Panjang (36+ kata)",
+          "count": 251,
+          "pct": 12.6
+        }
+      ]
+    }
+  },
+  "language": {
+    "negative": {
+      "phrases": [
+        {
+          "phrase": "omon omon",
+          "count": 64,
+          "lift": 65.04
+        },
+        {
+          "phrase": "hidup jokowi",
+          "count": 41,
+          "lift": 42.02
+        },
+        {
+          "phrase": "uutni tolak",
+          "count": 22,
+          "lift": 23.01
+        },
+        {
+          "phrase": "peringatan darurat",
+          "count": 28,
+          "lift": 14.51
+        },
+        {
+          "phrase": "1040pendamping desa",
+          "count": 16,
+          "lift": 17.01
+        },
+        {
+          "phrase": "waktu kampanye",
+          "count": 15,
+          "lift": 16.01
+        },
+        {
+          "phrase": "kabinet gemuk",
+          "count": 40,
+          "lift": 10.26
+        }
+      ],
+      "emojis": [
+        {
+          "emoji": "🤣",
+          "count": 170,
+          "meaning": "Ngakak / sarkasme"
+        },
+        {
+          "emoji": "😭",
+          "count": 129,
+          "meaning": "Frustrasi / miris"
+        },
+        {
+          "emoji": "😂",
+          "count": 97,
+          "meaning": "Tawa / sindiran"
+        },
+        {
+          "emoji": "🙏",
+          "count": 58,
+          "meaning": "Harapan / doa"
+        },
+        {
+          "emoji": "😁",
+          "count": 51,
+          "meaning": "Nyengir / sindiran halus"
+        },
+        {
+          "emoji": "✅",
+          "count": 39,
+          "meaning": "Ekspresi netizen"
+        }
+      ]
+    },
+    "neutral": {
+      "phrases": [
+        {
+          "phrase": "kepala bpn",
+          "count": 29,
+          "lift": 67.72
+        },
+        {
+          "phrase": "genap kerja",
+          "count": 29,
+          "lift": 67.72
+        },
+        {
+          "phrase": "dilantik kabinet",
+          "count": 28,
+          "lift": 65.46
+        },
+        {
+          "phrase": "ossy dermawan",
+          "count": 26,
+          "lift": 60.95
+        },
+        {
+          "phrase": "atr wakil",
+          "count": 21,
+          "lift": 49.66
+        },
+        {
+          "phrase": "nusron wahid",
+          "count": 30,
+          "lift": 34.99
+        },
+        {
+          "phrase": "putih simak",
+          "count": 13,
+          "lift": 31.6
+        }
+      ],
+      "emojis": [
+        {
+          "emoji": "🤣",
+          "count": 74,
+          "meaning": "Ngakak / sarkasme"
+        },
+        {
+          "emoji": "🙏",
+          "count": 50,
+          "meaning": "Harapan / doa"
+        },
+        {
+          "emoji": "😂",
+          "count": 21,
+          "meaning": "Tawa / sindiran"
+        },
+        {
+          "emoji": "👍",
+          "count": 20,
+          "meaning": "Setuju / jempol"
+        },
+        {
+          "emoji": "😭",
+          "count": 16,
+          "meaning": "Frustrasi / miris"
+        },
+        {
+          "emoji": "👇",
+          "count": 15,
+          "meaning": "Tunjuk info / utas"
+        }
+      ]
+    },
+    "positive": {
+      "phrases": [
+        {
+          "phrase": "berkah ramadan2025",
+          "count": 220,
+          "lift": 461.59
+        },
+        {
+          "phrase": "solusi relokasi",
+          "count": 58,
+          "lift": 246.46
+        },
+        {
+          "phrase": "gebrakan ekonomi",
+          "count": 92,
+          "lift": 129.5
+        },
+        {
+          "phrase": "berkat stimulus",
+          "count": 28,
+          "lift": 121.14
+        },
+        {
+          "phrase": "ramadan idul",
+          "count": 62,
+          "lift": 87.72
+        },
+        {
+          "phrase": "juta rumah",
+          "count": 137,
+          "lift": 57.65
+        },
+        {
+          "phrase": "hunian aman",
+          "count": 25,
+          "lift": 108.61
+        }
+      ],
+      "emojis": [
+        {
+          "emoji": "🤣",
+          "count": 19,
+          "meaning": "Ngakak / sarkasme"
+        },
+        {
+          "emoji": "🔥",
+          "count": 18,
+          "meaning": "Semangat / sorotan panas"
+        },
+        {
+          "emoji": "👍",
+          "count": 18,
+          "meaning": "Setuju / jempol"
+        },
+        {
+          "emoji": "🙏",
+          "count": 17,
+          "meaning": "Harapan / doa"
+        },
+        {
+          "emoji": "🎉",
+          "count": 16,
+          "meaning": "Perayaan / syukur"
+        },
+        {
+          "emoji": "💪",
+          "count": 15,
+          "meaning": "Optimis / semangat"
+        }
+      ]
+    }
+  },
+  "sarcasm_examples": [
+    {
+      "text": "negeri ini lebih butuh pendidikkan gratis dari pada makan siang (tidak) bergizi itu yang membuat banyak orang tua harus di PHK, harga kebutuhan pokok melonjak, dan UMKM banyak yang bangkrut karena pajak yang…",
+      "old_label": "Positif (AI Lama)",
+      "true_label": "Negatif (Verifikasi Manusia & Neon)"
+    },
+    {
+      "text": "Gizi mempengaruhi kecerdasan otak itu di 1000 hari pertama kehidupan ya bang. Jd harusnya target MBG itu ya ke ibu hamil dan anak balita. Lu mah klo mau ngasih makan bergizi orng yg otaknya udh bodoh juga ya…",
+      "old_label": "Positif (AI Lama)",
+      "true_label": "Negatif (Verifikasi Manusia & Neon)"
+    },
+    {
+      "text": "Aparat, aparat, aparat. Dan 02 menang juga salah satunya atas bantuan aparat. Lalu yg disikat Prabowo \"aparat\" yg mana?🤣🤣🤣 Yg pasti itu \"aparat\" yg sdh bercokol sejak 2 periode pemerintahan mulyonoh.🤣🤣🤣",
+      "old_label": "Positif (AI Lama)",
+      "true_label": "Negatif (Verifikasi Manusia & Neon)"
+    },
+    {
+      "text": "mana si janji lu manaaaaa",
+      "old_label": "Positif (AI Lama)",
+      "true_label": "Negatif (Verifikasi Manusia & Neon)"
+    }
+  ],
+  "before_after": {
+    "human_agreement_old_pct": 40.3,
+    "human_agreement_neon_pct": 82.3,
+    "polarity_flips_neon": 0,
+    "model_best_before_pct": 37.1,
+    "model_best_after_pct": 67.7,
+    "bilstm_dist": {}
+  }
+}
