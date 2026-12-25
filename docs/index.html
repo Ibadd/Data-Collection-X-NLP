@@ -1270,9 +1270,27 @@
           </div>
           <div class="step-card" data-reveal style="--rev-delay: 180ms;">
             <div class="step-badge">4</div>
-            <h4 style="font-size:15.5px; font-weight:800; margin-bottom:6px;">Privasi Terjaga</h4>
-            <p style="font-size:13.5px; color:var(--cb-muted);">Halaman ini hanya memuat angka agregat dan sedikit kutipan pendek yang sudah disamarkan akunnya.</p>
+            <h4 style="font-size:15.5px; font-weight:800; margin-bottom:6px;">Latih Ulang IndoBERTweet</h4>
+            <p style="font-size:13.5px; color:var(--cb-muted);">Model bahasa khusus Twitter Indonesia dilatih ulang pada data bersih; akurasi di data manusia naik ke <strong>71,8%</strong> (Macro-F1 <strong>0,723</strong>).</p>
           </div>
+        </div>
+
+        <!-- Model Benchmark Card -->
+        <div class="card card-elevated" style="margin-top: 22px;" data-reveal>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+            <div>
+              <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--cb-primary-ink);">Uji Model Mandiri • Gold Standard Manusia (n = 124)</div>
+              <h3 style="font-size:21px;font-weight:800;letter-spacing:-0.02em;margin-top:4px;">Lonjakan Akurasi Setelah Dilatih Data Bersih</h3>
+              <p style="font-size:14px;color:var(--cb-muted);margin-top:4px;">
+                Perbandingan 4 model pada 124 tweet verifikasi manusia. <strong>IndoBERTweet Fine-Tuned</strong> memimpin semua metrik dan hanya mengalami 2 kesalahan terbalik positif↔negatif.
+              </p>
+            </div>
+            <span class="kpi-badge" style="background:var(--pos-soft);color:var(--pos-deep);border:1px solid var(--pos-border);padding:6px 12px;font-size:12px;">
+              +31,5 poin vs AI lama
+            </span>
+          </div>
+          <div id="model-benchmark-list" style="display:grid;gap:12px;"></div>
+          <div id="model-benchmark-note" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--cb-line);font-size:13px;color:var(--cb-muted);"></div>
         </div>
 
         <!-- Dataset Attribution Card -->
@@ -1436,6 +1454,7 @@
         renderSarcasm();
         renderLanguage();
         renderWordStats();
+        renderModelBenchmark();
 
         setupRevealObserver();
         setupActiveNav();
@@ -1922,6 +1941,47 @@
           </div>
         `;
       }).join("");
+    }
+
+    function renderModelBenchmark() {
+      const listEl = document.getElementById("model-benchmark-list");
+      const noteEl = document.getElementById("model-benchmark-note");
+      if (!listEl || !DATA.before_after || !DATA.before_after.model_comparison) return;
+
+      const models = DATA.before_after.model_comparison;
+      listEl.innerHTML = models.map((m, idx) => {
+        const barColor = m.best ? "var(--pos)" : (idx === 0 ? "var(--neg)" : "var(--cb-primary)");
+        const rowBg = m.best ? "var(--pos-soft)" : "var(--cb-glass-3)";
+        const rowBorder = m.best ? "var(--pos-border)" : "var(--cb-line)";
+        const badgeStyle = m.best
+          ? "background:var(--pos);color:#fff;"
+          : "background:var(--cb-well);color:var(--cb-muted);";
+        return `
+          <div style="background:${rowBg};border:1px solid ${rowBorder};border-radius:14px;padding:12px 14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span style="font-weight:800;font-size:14.5px;color:var(--cb-text);">${escapeHtml(m.name)}</span>
+                <span style="font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;${badgeStyle}">${escapeHtml(m.tag)}</span>
+              </div>
+              <div style="font-size:13.5px;font-weight:800;color:${m.best ? "var(--pos-deep)" : "var(--cb-text)"};">
+                ${m.acc_gold.toFixed(1)}% Akurasi · Macro-F1 ${m.f1_gold.toFixed(3)}
+              </div>
+            </div>
+            <div class="bucket-track" style="height:9px;margin-bottom:6px;">
+              <div class="bucket-fill" style="width:${m.acc_gold}%;background:${barColor};--b-delay:${idx * 80}ms;"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--cb-muted);">
+              <span>${escapeHtml(m.note)}</span>
+              ${m.acc_test ? `<span>Test Relabeled (n=1.740): <strong>${m.acc_test.toFixed(1)}%</strong></span>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const dist = DATA.before_after.indobert_dist && DATA.before_after.indobert_dist.percentages;
+      if (dist && noteEl) {
+        noteEl.innerHTML = `Prediksi mandiri <strong>IndoBERTweet Fine-Tuned</strong> pada seluruh 9.133 tweet relevan menghasilkan distribusi yang sangat konsisten dengan kalibrasi: <strong>Negatif ${dist.negative.toFixed(1)}%</strong>, <strong>Netral ${dist.neutral.toFixed(1)}%</strong>, dan <strong>Positif ${dist.positive.toFixed(1)}%</strong>.`;
+      }
     }
 
     function escapeHtml(str) {

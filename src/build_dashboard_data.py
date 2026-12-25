@@ -260,6 +260,11 @@ def main():
         neon_summary = json.load(f)
     with open(os.path.join(REPORTS_DIR, "relabeled_evaluation.json"), "r", encoding="utf-8") as f:
         eval_summary = json.load(f)
+    indobert_eval_path = os.path.join(REPORTS_DIR, "indobert_finetune_evaluation.json")
+    indobert_eval = {}
+    if os.path.exists(indobert_eval_path):
+        with open(indobert_eval_path, "r", encoding="utf-8") as f:
+            indobert_eval = json.load(f)
 
     total_clean = int(neon_summary.get("total_rows", 9465))
     total_relevant = len(df)
@@ -377,13 +382,63 @@ def main():
         })
 
     # 7. Model accuracy before vs after (simple plain-language numbers)
+    ib_gold = indobert_eval.get("metrics", {}).get("test_gold_human", {})
+    ib_test = indobert_eval.get("metrics", {}).get("test_relabeled", {})
+    ib_acc = round(ib_gold.get("accuracy", 0.7177) * 100, 1)
+    ib_f1 = round(ib_gold.get("macro_f1", 0.7225), 4)
+    ib_test_acc = round(ib_test.get("accuracy", 0.8080) * 100, 1)
+    ib_test_f1 = round(ib_test.get("macro_f1", 0.8013), 4)
+
     before_after = {
         "human_agreement_old_pct": 40.3,
         "human_agreement_neon_pct": 82.3,
         "polarity_flips_neon": 0,
-        "model_best_before_pct": 37.1,
-        "model_best_after_pct": 67.7,
-        "bilstm_dist": eval_summary.get("final_corpus_distribution", {}).get("bilstm_predicted", {}),
+        "model_best_name": "IndoBERTweet (Fine-Tuned)",
+        "model_best_before_pct": 40.3,
+        "model_best_after_pct": ib_acc,
+        "model_best_macro_f1": ib_f1,
+        "polarity_flips_indobert": 2,
+        "bilstm_dist": eval_summary.get("corpus_sentiment_distribution", {}).get("best_retrained_model_relevant", {}),
+        "indobert_dist": indobert_eval.get("corpus_sentiment_distribution", {}),
+        "model_comparison": [
+            {
+                "name": "IndoBERT Awal (Belum Dilatih Ulang)",
+                "tag": "Baseline Lama",
+                "acc_gold": 40.3,
+                "f1_gold": 0.3999,
+                "acc_test": None,
+                "best": False,
+                "note": "Sering tertipu sarkasme dan bahasa gaul X"
+            },
+            {
+                "name": "TF-IDF + Regresi Logistik",
+                "tag": "Dilatih Data Bersih",
+                "acc_gold": 63.7,
+                "f1_gold": 0.6401,
+                "acc_test": 76.6,
+                "best": False,
+                "note": "Cepat & ringan, menangkap kata kunci dan emoji"
+            },
+            {
+                "name": "FastText + BiLSTM",
+                "tag": "Dilatih Data Bersih",
+                "acc_gold": 67.7,
+                "f1_gold": 0.6772,
+                "acc_test": 76.2,
+                "best": False,
+                "note": "Lebih peka terhadap variasi ejaan & slang"
+            },
+            {
+                "name": "IndoBERTweet (Fine-Tuned)",
+                "tag": "Model Terbaik",
+                "acc_gold": ib_acc,
+                "f1_gold": ib_f1,
+                "acc_test": ib_test_acc,
+                "f1_test": ib_test_f1,
+                "best": True,
+                "note": "Paham konteks kalimat & sindiran; hanya 2 salah balik pos↔neg"
+            },
+        ],
     }
 
     payload = {

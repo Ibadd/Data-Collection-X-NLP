@@ -624,8 +624,63 @@
     "human_agreement_old_pct": 40.3,
     "human_agreement_neon_pct": 82.3,
     "polarity_flips_neon": 0,
-    "model_best_before_pct": 37.1,
-    "model_best_after_pct": 67.7,
-    "bilstm_dist": {}
+    "model_best_name": "IndoBERTweet (Fine-Tuned)",
+    "model_best_before_pct": 40.3,
+    "model_best_after_pct": 71.8,
+    "model_best_macro_f1": 0.7225,
+    "polarity_flips_indobert": 2,
+    "bilstm_dist": {
+      "total": 9133,
+      "counts": {
+        "negative": 4508,
+        "neutral": 2684,
+        "positive": 1941
+      },
+      "percentages": {
+        "negative": 49.36,
+        "neutral": 29.39,
+        "positive": 21.25
+      }
+    },
+    "indobert_dist": {},
+    "model_comparison": [
+      {
+        "name": "IndoBERT Awal (Belum Dilatih Ulang)",
+        "tag": "Baseline Lama",
+        "acc_gold": 40.3,
+        "f1_gold": 0.3999,
+        "acc_test": null,
+        "best": false,
+        "note": "Sering tertipu sarkasme dan bahasa gaul X"
+      },
+      {
+        "name": "TF-IDF + Regresi Logistik",
+        "tag": "Dilatih Data Bersih",
+        "acc_gold": 63.7,
+        "f1_gold": 0.6401,
+        "acc_test": 76.6,
+        "best": false,
+        "note": "Cepat & ringan, menangkap kata kunci dan emoji"
+      },
+      {
+        "name": "FastText + BiLSTM",
+        "tag": "Dilatih Data Bersih",
+        "acc_gold": 67.7,
+        "f1_gold": 0.6772,
+        "acc_test": 76.2,
+        "best": false,
+        "note": "Lebih peka terhadap variasi ejaan & slang"
+      },
+      {
+        "name": "IndoBERTweet (Fine-Tuned)",
+        "tag": "Model Terbaik",
+        "acc_gold": 71.8,
+        "f1_gold": 0.7225,
+        "acc_test": 80.8,
+        "f1_test": 0.8013,
+        "best": true,
+        "note": "Paham konteks kalimat & sindiran; hanya 2 salah balik pos↔neg"
+      }
+    ]
   }
 }

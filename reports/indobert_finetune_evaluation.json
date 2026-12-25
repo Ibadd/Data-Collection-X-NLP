@@ -1,0 +1,256 @@
+{
+  "model_name": "indolem/indobertweet-base-uncased",
+  "saved_dir": "models\\indobert_finetuned",
+  "environment": {
+    "torch_version": "2.14.1+cu126",
+    "cuda_available": true,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU"
+  },
+  "hyperparameters": {
+    "max_length": 128,
+    "batch_size": 16,
+    "gradient_accumulation_steps": 2,
+    "effective_batch_size": 32,
+    "fp16": true,
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "epochs": 4,
+    "seed": 42,
+    "preprocessing": "original_text -> remove URL, @mention -> @USER, collapse whitespace, keep emoji/punctuation/slang"
+  },
+  "training_duration_sec": 382.2,
+  "best_epoch": 3,
+  "best_val_macro_f1": 0.8277,
+  "training_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.712,
+      "val_accuracy": 0.7513,
+      "val_macro_f1": 0.7523,
+      "duration_sec": 97.4
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.4402,
+      "val_accuracy": 0.8042,
+      "val_macro_f1": 0.8064,
+      "duration_sec": 93.5
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.3055,
+      "val_accuracy": 0.8254,
+      "val_macro_f1": 0.8277,
+      "duration_sec": 93.6
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.22,
+      "val_accuracy": 0.8201,
+      "val_macro_f1": 0.8244,
+      "duration_sec": 95.0
+    }
+  ],
+  "metrics": {
+    "validation_relabeled": {
+      "rows": 189,
+      "accuracy": 0.8254,
+      "macro_f1": 0.8277,
+      "weighted_f1": 0.8243,
+      "confusion_matrix": [
+        [
+          50,
+          7,
+          2
+        ],
+        [
+          11,
+          53,
+          7
+        ],
+        [
+          0,
+          6,
+          53
+        ]
+      ],
+      "classification_report": {
+        "negative": {
+          "precision": 0.819672131147541,
+          "recall": 0.847457627118644,
+          "f1-score": 0.8333333333333334,
+          "support": 59.0
+        },
+        "neutral": {
+          "precision": 0.803030303030303,
+          "recall": 0.7464788732394366,
+          "f1-score": 0.7737226277372263,
+          "support": 71.0
+        },
+        "positive": {
+          "precision": 0.8548387096774194,
+          "recall": 0.8983050847457628,
+          "f1-score": 0.8760330578512396,
+          "support": 59.0
+        },
+        "accuracy": 0.8253968253968254,
+        "macro avg": {
+          "precision": 0.8258470479517545,
+          "recall": 0.8307471950346145,
+          "f1-score": 0.8276963396405997,
+          "support": 189.0
+        },
+        "weighted avg": {
+          "precision": 0.8243983657345194,
+          "recall": 0.8253968253968254,
+          "f1-score": 0.8242694372975284,
+          "support": 189.0
+        }
+      }
+    },
+    "test_relabeled": {
+      "rows": 1740,
+      "accuracy": 0.808,
+      "macro_f1": 0.8013,
+      "weighted_f1": 0.809,
+      "confusion_matrix": [
+        [
+          705,
+          120,
+          20
+        ],
+        [
+          84,
+          369,
+          51
+        ],
+        [
+          20,
+          39,
+          332
+        ]
+      ],
+      "classification_report": {
+        "negative": {
+          "precision": 0.8714462299134734,
+          "recall": 0.834319526627219,
+          "f1-score": 0.8524788391777509,
+          "support": 845.0
+        },
+        "neutral": {
+          "precision": 0.6988636363636364,
+          "recall": 0.7321428571428571,
+          "f1-score": 0.7151162790697675,
+          "support": 504.0
+        },
+        "positive": {
+          "precision": 0.8238213399503722,
+          "recall": 0.8491048593350383,
+          "f1-score": 0.836272040302267,
+          "support": 391.0
+        },
+        "accuracy": 0.8080459770114943,
+        "macro avg": {
+          "precision": 0.7980437354091606,
+          "recall": 0.8051890810350382,
+          "f1-score": 0.8012890528499285,
+          "support": 1740.0
+        },
+        "weighted avg": {
+          "precision": 0.8107548740946858,
+          "recall": 0.8080459770114943,
+          "f1-score": 0.8090491905256028,
+          "support": 1740.0
+        }
+      }
+    },
+    "test_gold_human": {
+      "rows": 124,
+      "accuracy": 0.7177,
+      "macro_f1": 0.7225,
+      "weighted_f1": 0.7278,
+      "confusion_matrix": [
+        [
+          38,
+          18,
+          0
+        ],
+        [
+          5,
+          25,
+          4
+        ],
+        [
+          2,
+          6,
+          26
+        ]
+      ],
+      "classification_report": {
+        "negative": {
+          "precision": 0.8444444444444444,
+          "recall": 0.6785714285714286,
+          "f1-score": 0.7524752475247525,
+          "support": 56.0
+        },
+        "neutral": {
+          "precision": 0.5102040816326531,
+          "recall": 0.7352941176470589,
+          "f1-score": 0.6024096385542169,
+          "support": 34.0
+        },
+        "positive": {
+          "precision": 0.8666666666666667,
+          "recall": 0.7647058823529411,
+          "f1-score": 0.8125,
+          "support": 34.0
+        },
+        "accuracy": 0.717741935483871,
+        "macro avg": {
+          "precision": 0.7404383975812547,
+          "recall": 0.7261904761904763,
+          "f1-score": 0.7224616286929898,
+          "support": 124.0
+        },
+        "weighted avg": {
+          "precision": 0.7588910833150465,
+          "recall": 0.717741935483871,
+          "f1-score": 0.7277866255824961,
+          "support": 124.0
+        }
+      }
+    }
+  },
+  "corpus_sentiment_distribution_relevant": {
+    "total": 9133,
+    "counts": {
+      "negative": 4319,
+      "neutral": 2834,
+      "positive": 1980
+    },
+    "percentages": {
+      "negative": 47.29,
+      "neutral": 31.03,
+      "positive": 21.68
+    }
+  },
+  "benchmark_test_gold_n124": {
+    "pseudo_indobert_initial": {
+      "accuracy": 0.4032,
+      "macro_f1": 0.3999
+    },
+    "tfidf_logreg_full_neon": {
+      "accuracy": 0.6371,
+      "macro_f1": 0.6401
+    },
+    "fasttext_bilstm_full_neon": {
+      "accuracy": 0.6774,
+      "macro_f1": 0.6772
+    },
+    "indobert_finetuned_full_neon": {
+      "accuracy": 0.7177,
+      "macro_f1": 0.7225
+    }
+  }
+}

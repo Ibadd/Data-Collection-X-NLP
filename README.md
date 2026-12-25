@@ -2,7 +2,7 @@
 
 Membangun pipeline NLP yang dapat direproduksi: pengumpulan teks publik X berbahasa Indonesia, pembersihan dan anotasi, lalu klasifikasi sentimen **positif**, **negatif**, dan **netral**. Topik yang diangkat adalah sentimen publik terhadap Presiden Indonesia saat ini (Prabowo Subianto).
 
-> **Status:** Tahap 1 sampai 7 + Iterasi *Data-Centric AI* (**Full Gemini 4 Neon Relabeling** & Retraining) selesai. Pembersihan label latih melonjakkan Macro-F1 BiLSTM pada `test_gold` manusia dari **0,3703** menjadi **0,6772** (+30,7 poin) dan menghasilkan konklusi distribusi sentimen final di [`docs/EVALUATION_REPORT.md`](docs/EVALUATION_REPORT.md).
+> **Status:** Tahap 1 sampai 7 + Iterasi *Data-Centric AI* (**Full Gemini 4 Neon Relabeling**, Retraining TF-IDF & BiLSTM, serta **Fine-Tuning IndoBERTweet**) selesai. Fine-tuning `indolem/indobertweet-base-uncased` pada data bersih mendorong Macro-F1 pada `test_gold` manusia hingga **0,7225** (Accuracy **71,77%**, naik +32,3 poin dari *pseudo-label* IndoBERT awal). Laporan lengkap tersedia di [`docs/EVALUATION_REPORT.md`](docs/EVALUATION_REPORT.md).
 
 > **Dashboard Interaktif (GitHub Pages):** [Lihat Cerita Data Interaktif](https://ibadd.github.io/Data-Collection-X-NLP/)
 
@@ -10,10 +10,10 @@ Membangun pipeline NLP yang dapat direproduksi: pengumpulan teks publik X berbah
 
 ### 1. Distribusi Sentimen Publik X (Korpus Bersih Relevan, n = 9.133)
 
-Setelah menyaring **3,51%** konten *off-topic* dan mengoreksi *label noise* bawaan dengan **Full Gemini 4 Neon** (kalibrasi pada `test_gold` manusia: **Accuracy 82,3%**, **Cohen's Kappa 0,7306**, **0 *polarity flip***), distribusi sentimen publik X terhadap Presiden Prabowo konvergen ketat pada:
-- **Negatif:** **47,6%–49,4%**
-- **Netral:** **29,4%–30,5%**
-- **Positif:** **21,3%–21,9%**
+Setelah menyaring **3,51%** konten *off-topic* dan mengoreksi *label noise* bawaan dengan **Full Gemini 4 Neon** (kalibrasi pada `test_gold` manusia: **Accuracy 82,3%**, **Cohen's Kappa 0,7306**, **0 *polarity flip***), distribusi sentimen publik X (korpus 100 hari pertama pemerintahan Presiden Prabowo, bukan survei nasional) dari tiga estimator independen (Full Neon, BiLSTM, dan IndoBERTweet fine-tuned) konvergen ketat pada:
+- **Negatif:** **47,3%–49,4%** *(IndoBERTweet: 47,29%)*
+- **Netral:** **29,4%–31,0%** *(IndoBERTweet: 31,03%)*
+- **Positif:** **21,3%–21,9%** *(IndoBERTweet: 21,68%)*
 
 ![Distribusi Sentimen Publik X terhadap Presiden Prabowo](reports/figures/final_sentiment_distribution.png)
 
@@ -21,16 +21,19 @@ Setelah menyaring **3,51%** konten *off-topic* dan mengoreksi *label noise* bawa
 
 | Model & Data Latih | Gold Human (n=124) Acc / Macro-F1 | Kenaikan Macro-F1 |
 | :--- | :---: | :---: |
+| *Pseudo-label* IndoBERT awal *(sebelum fine-tune)* | 40,32% / 0,3999 | — |
 | TF-IDF + LogReg *(sebelum: pseudo-label IndoBERT)* | 42,74% / 0,3972 | — |
 | FastText + BiLSTM *(sebelum: pseudo-label IndoBERT)* | 37,10% / 0,3703 | — |
-| **TF-IDF + LogReg *(sesudah: Full Gemini 4 Neon)*** | 63,71% / 0,6401 | **+24,3 poin** |
-| **FastText + BiLSTM *(sesudah: Full Gemini 4 Neon)*** | **67,74%** / **0,6772** | **+30,7 poin** |
+| TF-IDF + LogReg *(sesudah: Full Gemini 4 Neon)* | 63,71% / 0,6401 | **+24,3 poin** |
+| FastText + BiLSTM *(sesudah: Full Gemini 4 Neon)* | 67,74% / 0,6772 | **+30,7 poin** |
+| **IndoBERTweet Fine-Tuned *(sesudah: Full Gemini 4 Neon)*** | **71,77% / 0,7225** | **+32,3 poin** |
 
 ![Dampak Pembersihan Label Sebelum vs Sesudah](reports/figures/before_vs_after_relabeling.png)
 
 <details>
-<summary>Lihat grafik tambahan Tahap 5–6 (Perbandingan Awal & Confusion Matrix)</summary>
+<summary>Lihat grafik tambahan (Confusion Matrix IndoBERTweet & Tahap 5–6)</summary>
 
+![Confusion Matrix IndoBERTweet Fine-Tuned](reports/figures/indobert_confusion_matrix.png)
 ![Perbandingan Model Tahap 5-6](reports/figures/model_comparison.png)
 ![Confusion Matrix Baseline TF-IDF + LogReg](reports/figures/baseline_confusion_matrix.png)
 ![Confusion Matrix FastText + BiLSTM](reports/figures/fasttext_lstm_confusion_matrix.png)
@@ -45,7 +48,7 @@ flowchart LR
     B --> C["Audit Manual Blind<br/>(test_gold: 124 relevan)"]
     B --> D["Model Awal<br/>(Pseudo-label: F1 0,37–0,40)"]
     B --> E["Full Gemini 4 Neon Relabeling<br/>(Kappa 0,73 | 9.133 relevan)"]
-    E --> F["Retraining TF-IDF & BiLSTM<br/>(Gold F1 naik ke 0,68)"]
+    E --> F["Retraining TF-IDF, BiLSTM & IndoBERTweet<br/>(Gold F1 naik ke 0,72)"]
     C --> D
     C --> E
     C --> F
@@ -79,6 +82,7 @@ flowchart LR
 │   │   ├── fasttext_lstm_confusion_matrix.png
 │   │   ├── model_comparison.png
 │   │   ├── before_vs_after_relabeling.png
+│   │   ├── indobert_confusion_matrix.png
 │   │   └── final_sentiment_distribution.png
 │   ├── eda_raw_summary.json
 │   ├── cleaning_summary.json
@@ -90,7 +94,8 @@ flowchart LR
 │   ├── relabel_neon_calibration.json
 │   ├── relabeling_neon_summary.json
 │   ├── relabeled_evaluation_flash_lite.json
-│   └── relabeled_evaluation.json
+│   ├── relabeled_evaluation.json
+│   └── indobert_finetune_evaluation.json
 ├── src/
 │   ├── collect_data.py            # Skrip unduh & verifikasi dataset publik
 │   ├── eda_raw.py                 # Audit kualitas data mentah & cek overlap
@@ -103,7 +108,8 @@ flowchart LR
 │   ├── evaluate_models.py         # Perbandingan awal, grafik, & laporan evaluasi
 │   ├── relabel_llm.py             # Kalibrasi & batch relabeling via Gemini API
 │   ├── build_neon_datasets.py     # Rakit dataset & kalibrasi Full Gemini 4 Neon
-│   └── train_relabeled.py         # Retraining kedua model & distribusi sentimen final
+│   ├── train_relabeled.py         # Retraining TF-IDF & BiLSTM & distribusi sentimen final
+│   └── train_indobert.py          # Fine-tuning IndoBERTweet (GPU fp16) & evaluasi penuh
 ├── .gitignore
 └── requirements.txt
 ```
@@ -146,6 +152,7 @@ python src/evaluate_models.py
 # Iterasi Data-Centric AI (membutuhkan env GEMINI_API_KEY):
 python src/relabel_llm.py --calibrate --relabel --model gemini-3.1-flash-lite --splits train validation test
 python src/train_relabeled.py
+python src/train_indobert.py
 ```
 
 Temuan utama, *confusion matrix*, analisis kesalahan, serta batasan *label noise* terdokumentasi lengkap di [`docs/EVALUATION_REPORT.md`](docs/EVALUATION_REPORT.md).

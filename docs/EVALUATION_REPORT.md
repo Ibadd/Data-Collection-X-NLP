@@ -83,14 +83,24 @@ Untuk membuktikan langsung bahwa hambatan utama ada pada kualitas label latih, d
 - **Full Gemini 4 Neon** mencapai kesepakatan *substantial* tinggi (**82,26%**, Kappa **0,7306**) dengan **nol kesalahan terbalik** antara `positive` dan `negative` (seluruh ketidaksepakatan hanya berada pada batas halus dengan `neutral`).
 - Sebanyak **332 tweet (3,51%)** dari 9.465 tweet bersih teridentifikasi *off-topic* dan disaring, menyisakan **9.133 tweet relevan** (`train`: 7.204, `validation`: 189, `test`: 1.740). Sebanyak **56,44%** label di `train` terkoreksi dari *pseudo-label* IndoBERT awal.
 
-### B. Dampak Sebelum vs Sesudah Pembersihan Label (Full Neon) pada `test_gold` (n=124)
+### B. Dampak Sebelum vs Sesudah Pembersihan Label (Full Neon) & Fine-Tuning IndoBERTweet pada `test_gold` (n=124)
 
 | Model | Sebelum (*Pseudo IndoBERT*) Acc / Macro-F1 | Sesudah (*Full Neon Relabeled*) Acc / Macro-F1 | Kenaikan |
 | :--- | :---: | :---: | :---: |
-| **TF-IDF (1-2 gram) + Logistic Regression** (`C=0.25`) | 42,74% / 0,3972 | 63,71% / 0,6401 | **+21,0% Acc / +24,3% F1** |
-| **FastText (128d subword) + BiLSTM** (epoch 4, val F1 0,8108) | 37,10% / 0,3703 | **67,74%** / **0,6772** | **+30,6% Acc / +30,7% F1** |
+| **TF-IDF (1-2 gram) + Logistic Regression** (`C=2.0`) | 42,74% / 0,3972 | 63,71% / 0,6401 | **+21,0% Acc / +24,3 poin F1** |
+| **FastText (128d subword) + BiLSTM** (epoch 4, val F1 0,8108) | 37,10% / 0,3703 | 67,74% / 0,6772 | **+30,6% Acc / +30,7 poin F1** |
+| **IndoBERTweet (`indolem/indobertweet-base-uncased`)** *(fine-tuned, epoch 3)* | 40,32% / 0,3999 *(pseudo awal)* | **71,77% / 0,7225** | **+31,5% Acc / +32,3 poin F1** |
 
-- Dengan label bersih hasil Full Neon, **FastText + BiLSTM** mencapai `val_macro_f1` **0,8108** pada epoch 4 dan mengungguli model linear TF-IDF di `test_gold` manusia sebesar **+3,7 poin Macro-F1** (**0,6772** vs **0,6401**).
+#### Perbandingan Lengkap Antar Split (Data Bersih Full Neon)
+
+| Model (Full Neon) | `validation_relabeled` (n=189) Acc / Macro-F1 | `test_relabeled` (n=1.740) Acc / Macro-F1 | `test_gold` Human (n=124) Acc / Macro-F1 | `test_gold` F1 per Kelas (`neg` / `neu` / `pos`) |
+| :--- | :---: | :---: | :---: | :---: |
+| **TF-IDF + LogReg** (`C=2.0`) | 79,89% / 0,8004 | 76,61% / 0,7555 | 63,71% / 0,6401 | 0,6727 / 0,4935 / 0,7541 |
+| **FastText + BiLSTM** (epoch 4) | 80,95% / 0,8108 | 76,21% / 0,7506 | 67,74% / 0,6772 | 0,7103 / 0,5714 / 0,7500 |
+| **IndoBERTweet Fine-Tuned** (epoch 3) | **82,54% / 0,8277** | **80,80% / 0,8013** | **71,77% / 0,7225** | **0,7525 / 0,6024 / 0,8125** |
+
+- **Detail Fine-Tuning IndoBERTweet (`src/train_indobert.py`):** Dilatih pada `NVIDIA GeForce RTX 3050 Laptop GPU` (4 GB VRAM, `torch 2.14.1+cu126`, `fp16=True`, `max_length=128`, `batch_size=16`, `grad_accum=2`, `lr=2e-5`, 4 epoch, total durasi **382,2 detik**) menggunakan teks dari `original_text` yang mempertahankan emoji, tanda seru/tanya, dan slang Indonesia (`@mention` -> `@USER`, URL dihapus). Progres `val_macro_f1`: epoch 1 (`0,7523`) -> epoch 2 (`0,8064`) -> **epoch 3 (`0,8277`, terbaik)** -> epoch 4 (`0,8244`).
+- **Keunggulan kontekstual:** Di `test_gold` manusia, **IndoBERTweet Fine-Tuned** unggul **+4,53 poin Macro-F1** atas FastText + BiLSTM (**0,7225** vs **0,6772**) dan **+8,24 poin** atas TF-IDF + LogReg, dengan hanya **2 kasus *polarity flip*** (`positive` <-> `negative`, 0 `neg->pos` dan 2 `pos->neg`) dari 124 tweet, jauh turun dari 20 kasus pada *pseudo-label* IndoBERT awal. Metrik lengkap tersimpan di `reports/indobert_finetune_evaluation.json`.
 
 ### C. Konklusi Final Distribusi Sentimen Publik X (Korpus Bersih Relevan, n=9.133)
 
@@ -98,11 +108,12 @@ Untuk membuktikan langsung bahwa hambatan utama ada pada kualitas label latih, d
 | :--- | ---: | ---: | ---: | ---: |
 | *Pseudo-label* IndoBERT awal *(bising, acuan sebelum)* | 9.465 | 33,04% (3.127) | 31,74% (3.004) | 35,22% (3.334) |
 | **Full Gemini 4 Neon (Terkalibrasi, Kappa 0,73)** | **9.133 relevan** | **47,64%** (4.351) | **30,50%** (2.786) | **21,85%** (1.996) |
-| **Prediksi Model Terbaik (`FastText + BiLSTM Full Neon`)** | **9.133 relevan** | **49,36%** (4.508) | **29,39%** (2.684) | **21,25%** (1.941) |
+| **Prediksi `FastText + BiLSTM (Full Neon)`** | **9.133 relevan** | **49,36%** (4.508) | **29,39%** (2.684) | **21,25%** (1.941) |
+| **Prediksi Model Terbaik (`IndoBERTweet Fine-Tuned`)** | **9.133 relevan** | **47,29%** (4.319) | **31,03%** (2.834) | **21,68%** (1.980) |
 
-- **Kesimpulan sentimen publik pada korpus ini:** Setelah menyaring **3,51%** konten *off-topic* dan memperbaiki bias *label noise* bawaan dengan Full Gemini 4 Neon, kedua sumber independen (relabeling terkalibrasi dan prediksi BiLSTM) konvergen ketat pada:
-  - **Negatif: ~47,6% – 49,4%** (dominan, hampir separuh percakapan)
-  - **Netral: ~29,4% – 30,5%** (berita faktual, pertanyaan, dan pembelaan implisit)
-  - **Positif: ~21,3% – 21,9%**
-- **Visualisasi:** `reports/figures/before_vs_after_relabeling.png` dan `reports/figures/final_sentiment_distribution.png`.
-- **Transparansi metodologi:** Angka ini berlaku untuk korpus tweet X berbahasa Indonesia dalam dataset sumber (bukan survei acak seluruh penduduk Indonesia), dan relabeling data latih bersifat *LLM-assisted* yang dikalibrasi secara eksplisit terhadap *gold set* manusia (`test_gold.parquet`).
+- **Kesimpulan sentimen publik pada korpus ini:** Setelah menyaring **3,51%** konten *off-topic* dan memperbaiki bias *label noise* bawaan dengan Full Gemini 4 Neon, ketiga estimator independen (relabeling terkalibrasi, BiLSTM, dan IndoBERTweet fine-tuned) konvergen sangat ketat pada:
+  - **Negatif: ~47,3% – 49,4%** (dominan, hampir separuh percakapan; IndoBERTweet 47,29%)
+  - **Netral: ~29,4% – 31,0%** (berita faktual, pertanyaan, dan pembelaan implisit; IndoBERTweet 31,03%)
+  - **Positif: ~21,3% – 21,9%** (IndoBERTweet 21,68%)
+- **Visualisasi:** `reports/figures/before_vs_after_relabeling.png`, `reports/figures/indobert_confusion_matrix.png`, dan `reports/figures/final_sentiment_distribution.png`.
+- **Transparansi metodologi:** Angka ini berlaku untuk korpus tweet X berbahasa Indonesia pada periode 100 hari pertama pemerintahan Presiden Prabowo dalam dataset sumber (bukan survei opini publik acak seluruh penduduk Indonesia), dan relabeling data latih bersifat *LLM-assisted* yang dikalibrasi secara eksplisit terhadap *gold set* manusia (`test_gold.parquet`).
