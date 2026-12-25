@@ -167,7 +167,7 @@ python -m jupyter lab
 
 Di VS Code, pilih interpreter/kernel `.venv\Scripts\python.exe` untuk proyek ini.
 
-## Rencana eksperimen
+## Step-by-step
 
 1. Setup lingkungan dan dokumentasi.
 2. Menentukan sumber data dan metode pengumpulan yang diizinkan.
