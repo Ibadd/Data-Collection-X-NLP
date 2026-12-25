@@ -642,7 +642,19 @@
         "positive": 21.25
       }
     },
-    "indobert_dist": {},
+    "indobert_dist": {
+      "total": 9133,
+      "counts": {
+        "negative": 4319,
+        "neutral": 2834,
+        "positive": 1980
+      },
+      "percentages": {
+        "negative": 47.29,
+        "neutral": 31.03,
+        "positive": 21.68
+      }
+    },
     "model_comparison": [
       {
         "name": "IndoBERT Awal (Belum Dilatih Ulang)",

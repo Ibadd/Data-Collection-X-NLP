@@ -399,7 +399,7 @@ def main():
         "model_best_macro_f1": ib_f1,
         "polarity_flips_indobert": 2,
         "bilstm_dist": eval_summary.get("corpus_sentiment_distribution", {}).get("best_retrained_model_relevant", {}),
-        "indobert_dist": indobert_eval.get("corpus_sentiment_distribution", {}),
+        "indobert_dist": indobert_eval.get("corpus_sentiment_distribution_relevant", {}),
         "model_comparison": [
             {
                 "name": "IndoBERT Awal (Belum Dilatih Ulang)",
